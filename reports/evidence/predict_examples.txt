@@ -1,0 +1,61 @@
+$ POST /predict   # clean real profile   (profile of 499 levels)
+HTTP 200
+{
+  "flag": "ok",
+  "anomaly_score": 0.03,
+  "threshold": 0.78,
+  "latency_ms": 11.93,
+  "model": {
+    "name": "calypso-qc",
+    "family": "random_forest",
+    "registry_version": "1"
+  },
+  "checks": {
+    "pressure_violations": 0.0,
+    "spike_salinity": 0.01,
+    "density_inversions": 0.0
+  }
+}
+
+$ POST /predict   # same profile, one bad salinity reading (+1.5)   (profile of 499 levels)
+HTTP 200
+{
+  "flag": "suspect",
+  "anomaly_score": 1.0,
+  "threshold": 0.78,
+  "latency_ms": 10.14,
+  "model": {
+    "name": "calypso-qc",
+    "family": "random_forest",
+    "registry_version": "1"
+  },
+  "checks": {
+    "pressure_violations": 0.0,
+    "spike_salinity": 1.498,
+    "density_inversions": 1.0
+  }
+}
+
+$ POST /predict   # same profile, pressure samples out of order   (profile of 499 levels)
+HTTP 200
+{
+  "flag": "suspect",
+  "anomaly_score": 0.97,
+  "threshold": 0.78,
+  "latency_ms": 10.53,
+  "model": {
+    "name": "calypso-qc",
+    "family": "random_forest",
+    "registry_version": "1"
+  },
+  "checks": {
+    "pressure_violations": 3.0,
+    "spike_salinity": 0.01,
+    "density_inversions": 0.0
+  }
+}
+
+$ POST /predict   # invalid input: salinity list too short   (profile of 499 levels)
+HTTP 422
+{"detail": [{"where": "", "problem": "Value error, pressure_dbar, temperature_c and salinity_psu must have the same length"}]}
+

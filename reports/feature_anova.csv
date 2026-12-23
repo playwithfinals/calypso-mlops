@@ -1,0 +1,14 @@
+feature,F
+density_inversions,149.84
+density_inversion_max,120.93
+pressure_violations,76.78
+stuck_salinity_frac,73.38
+temp_inversions,60.19
+spike_temperature,40.58
+sal_grad_max_abs,32.27
+spike_salinity,31.04
+sal_grad_var,13.59
+deep_s_mean,6.10
+n_levels,4.29
+deep_s_std,1.79
+deep_t_mean,0.02

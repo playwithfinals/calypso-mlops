@@ -1,0 +1,19 @@
+{
+    "name": "calypso-qc",
+    "registry_version": "1",
+    "family": "random_forest",
+    "feature_set": "all",
+    "git_commit": "unversioned",
+    "dataset_sha256": "70857b9c1c227a67a5bc0d121123789d64eeb3505ae0eeaaaa833a8c08fbabb5",
+    "trained_at_utc": "2026-12-21T07:09:07+00:00",
+    "threshold": 0.78,
+    "intended_use": "Flag Argo profiles whose sensor readings look faulty, for human review.",
+    "not_for": "Navigation, safety, or deleting data; it only raises a flag.",
+    "limits": "Trained on injected faults in 100 profiles; real fouling can look different.",
+    "test_metrics": {
+        "roc_auc": 0.9661,
+        "precision": 0.9707,
+        "recall": 0.8833,
+        "false_positive_rate": 0.0533
+    }
+}

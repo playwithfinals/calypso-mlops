@@ -1,0 +1,14 @@
+.git
+node_modules
+.output
+.wrangler
+public
+src/components
+src/routes
+mlruns
+mlflow.db
+logs
+tests
+reports
+.env
+**/__pycache__

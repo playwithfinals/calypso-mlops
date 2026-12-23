@@ -1,0 +1,17 @@
+[tool.pytest.ini_options]
+testpaths = ["tests/mlops"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["node_modules", ".output", "pipeline", "mlartifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501", "E731"]
+"mlops/train.py" = ["E501", "E731", "E702"]
+"mlops/serve.py" = ["E501"]

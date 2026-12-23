@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "calypso: a provenance-backed explorer for Argo ocean floats"
+authors:
+  - family-names: Srivastava
+    given-names: Bhavishya
+year: 2026
+type: software
+notes: "Unpublished research project. Data: Argo float programme (https://argo.ucsd.edu)."
+license: CC-BY-NC-4.0

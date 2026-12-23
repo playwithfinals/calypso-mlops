@@ -1,0 +1,1733 @@
+/* Commissioner and Fraunces, self-hosted from public/fonts (SIL Open Font
+   License) so the page makes no request to Google on load. Latin and
+   Latin Extended only. */
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/commissioner-normal-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/commissioner-normal-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/fraunces-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/fraunces-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/fraunces-normal-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/fraunces-normal-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Latin Modern, the font of the project report, converted from the
+   original OTF files so the headings match the report. */
+@font-face {
+  font-family: 'Latin Modern Roman';
+  src: url('/fonts/lmroman10-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Latin Modern Roman';
+  src: url('/fonts/lmroman10-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Latin Modern Roman';
+  src: url('/fonts/lmroman10-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Latin Modern Roman Caps';
+  src: url('/fonts/lmromancaps10-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+html, body {
+  margin: 0;
+  background: var(--oa-paper);
+  color: var(--oa-ink);
+  font-family: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+h1, h2 {
+  font-family: 'Latin Modern Roman', Georgia, serif;
+  font-weight: 700;
+}
+
+/* The wordmark uses the small caps face, like the report's title page. */
+.oa-wordmark {
+  font-family: 'Latin Modern Roman Caps', 'Latin Modern Roman', Georgia, serif;
+}
+
+/* Inline code uses the system monospace font. */
+code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* Small labels above section headings. */
+.oa-eyebrow {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+  margin-bottom: 12px;
+}
+
+/* One press effect for every button. Uses transform so it doesn't
+   clash with other button animations. */
+.oa-map-btn:active {
+  transform: scale(0.94);
+}
+
+/* The line with the "All sources" button (site/sources.js). */
+.oa-data-status {
+  font-size: 13px;
+  opacity: 0.65;
+  margin: 4px 0 20px;
+}
+
+/* Shared section spacing and column width. */
+.oa-section {
+  padding: 96px 24px;
+}
+
+.oa-section-inner {
+  max-width: 72ch;
+  margin: 0 auto;
+  line-height: 1.7;
+  padding: 0 8px;
+}
+
+/* The wordmark: large italic Fraunces. */
+.oa-wordmark {
+  font-size: 44px;
+  letter-spacing: 0.02em;
+  margin-bottom: 24px;
+}
+
+.oa-fun-fact {
+  font-style: italic;
+}
+
+/* The mythology heading uses the same italic as the wordmark. */
+.oa-calypso-heading {
+  font-style: italic;
+}
+
+/* The Calypso painting, tinted slightly toward the page colours. */
+.oa-calypso-portrait {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 24px auto 8px;
+  border-radius: 8px;
+  border: 1px solid var(--oa-ink);
+  filter: sepia(0.3) saturate(0.85) contrast(1.02);
+}
+
+.oa-calypso-caption {
+  text-align: center;
+  font-size: 11px;
+  font-style: italic;
+  opacity: 0.6;
+  margin: 0 0 24px;
+}
+
+.oa-calypso-source {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.oa-citations {
+  font-size: 13px;
+  opacity: 0.75;
+  border-top: 1px solid color-mix(in srgb, var(--oa-ink) 20%, transparent);
+  padding-top: 12px;
+  margin-top: 16px;
+}
+
+.oa-atlas-section {
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The map window. It fills the screen only in fullscreen. */
+.oa-map-window {
+  position: relative;
+  width: 100%;
+  max-width: var(--oa-wide);
+  aspect-ratio: 2 / 1;
+  background: var(--oa-water);
+  border: 1px solid var(--oa-ink);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.oa-map-window:fullscreen {
+  max-width: none;
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border-radius: 0;
+  border: none;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--oa-water);
+  overflow: hidden;
+}
+
+/* Bleed one pixel into the clipped frame so subpixel edges cannot expose
+   the ocean background beneath Antarctica or around the rounded corners. */
+#map > svg {
+  display: block;
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+}
+
+/* Overlay on top of the map for controls. Not
+   clipped by the map's SVG. pointer-events: none so it doesn't block
+   the map; each control turns pointer-events back on. */
+.oa-map-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.oa-map-ui > * {
+  pointer-events: auto;
+}
+
+/* The two buttons on the map: full screen, and back to the whole world. */
+.oa-map-btn {
+  position: absolute;
+  right: 16px;
+  z-index: 20;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--oa-ink) 30%, transparent);
+  border-radius: 8px;
+  background: var(--oa-paper);
+  color: var(--oa-ink);
+  cursor: pointer;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+.oa-map-btn:hover { border-color: var(--oa-ink); }
+.oa-map-btn:focus-visible { outline: 2px solid var(--oa-cold); outline-offset: 2px; }
+.oa-map-btn svg { width: 17px; height: 17px; stroke-width: 1.75; }
+.oa-fullscreen-btn { top: 16px; }
+.oa-map-reset { top: 60px; }
+/* Corners point out to open, in to close. */
+.oa-map-window:not(:fullscreen) .oa-fullscreen-btn svg + svg, .oa-map-window:fullscreen .oa-fullscreen-btn svg:first-child { display: none; }
+
+.oa-footer {
+  padding: 32px 24px 64px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.oa-footer a {
+  color: inherit;
+}
+
+.oa-note-source {
+  margin-top: 6px;
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+/* The line about a float, made by rules. */
+.oa-field-note { font-style: italic; }
+
+/* Markers pop in with a small bounce when the map is built, staggered
+   per float (delay set in JS). */
+.oa-marker-spawn {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: oa-marker-pop 350ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes oa-marker-pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+
+/* Shown while the coastlines load. */
+.oa-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--oa-ink);
+  opacity: 0.6;
+}
+
+/* Floats fade in and out when the depth filter changes. */
+.float-marker {
+  transition: opacity 250ms ease;
+}
+
+/* Two click-to-load videos, side by side on wide screens. */
+.oa-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.oa-lite-yt {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--oa-ink);
+}
+
+.oa-lite-yt iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.oa-lite-yt-thumb {
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  color: var(--oa-paper);
+  font: inherit;
+}
+
+.oa-lite-yt-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--oa-ink) 75%, transparent), transparent 55%);
+}
+
+.oa-lite-yt-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--oa-ink) 70%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  z-index: 1;
+}
+
+.oa-lite-yt-caption {
+  position: relative;
+  z-index: 1;
+  padding: 10px 12px;
+  font-size: 12px;
+  text-align: left;
+}
+
+.oa-footer p {
+  margin: 4px 0;
+}
+
+/* ------------------------------------------------------------------
+   Editorial layer. Fraunces for display, Commissioner for reading.
+   Loaded last so it wins over the original type choices above.
+   ------------------------------------------------------------------ */
+html, body {
+  font-family: 'Commissioner', ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, .oa-wordmark, .oa-calypso-heading {
+  font-family: var(--oa-head);
+  font-weight: 400;
+  font-variation-settings: 'opsz' 96, 'SOFT' 50;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.oa-section h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 0 0 28px;
+}
+
+.oa-section-inner p { color: color-mix(in srgb, var(--oa-ink) 88%, transparent); }
+
+.oa-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+}
+
+/* The title keeps its own letters. */
+.oa-hero-title, .oa-wordmark, .oa-section h2.oa-calypso-heading { font-family: 'Fraunces', Georgia, serif; }
+
+/* Hero: a title page, not a banner. */
+
+
+@keyframes oa-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.oa-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+  animation: oa-rise 1100ms 360ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+.oa-pill {
+  font: inherit;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--oa-ink) 30%, transparent);
+  background: transparent;
+  color: var(--oa-ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.oa-pill:hover { border-color: var(--oa-ink); transform: translateY(-1px); }
+.oa-pill:active { transform: scale(0.96); }
+
+.oa-pill-solid {
+  background: var(--oa-ink);
+  color: var(--oa-paper);
+  border-color: var(--oa-ink);
+}
+
+.oa-pill-soon { cursor: default; opacity: 0.55; }
+.oa-pill-soon:hover { transform: none; border-color: color-mix(in srgb, var(--oa-ink) 30%, transparent); }
+.oa-pill small { font-size: 11px; letter-spacing: 0.06em; opacity: 0.8; }
+
+/* Figure plates */
+.oa-plate { margin: 40px 0; }
+.oa-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--oa-ink) 12%, transparent);
+}
+.oa-plate figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+.oa-section a {
+  color: inherit;
+}
+
+/* Plate III: the map */
+.oa-atlas-head {
+  width: 100%;
+  max-width: var(--oa-wide);
+  margin: 0 auto 28px;
+}
+.oa-atlas-head p { max-width: 62ch; line-height: 1.65; opacity: 0.85; margin: 0; }
+.oa-atlas-head p + p { margin-top: 14px; }
+
+/* Real-number strip above the map */
+.oa-stats {
+  width: 100%;
+  max-width: var(--oa-wide);
+  margin: 0 auto 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0;
+  border-top: 1px solid color-mix(in srgb, var(--oa-ink) 15%, transparent);
+}
+.oa-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 18px 16px 4px 0;
+}
+.oa-stats dd {
+  margin: 0;
+  font-family: var(--oa-head);
+  font-size: 30px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.oa-stats dt {
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  opacity: 0.6;
+}
+.oa-stats > div { animation: oa-rise 700ms cubic-bezier(.2,.7,.2,1) both; }
+.oa-stats > div:nth-child(2) { animation-delay: 60ms; }
+.oa-stats > div:nth-child(3) { animation-delay: 120ms; }
+.oa-stats > div:nth-child(4) { animation-delay: 180ms; }
+.oa-stats > div:nth-child(5) { animation-delay: 240ms; }
+
+/* Ask this float */
+.oa-ask {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--oa-ink) 15%, transparent);
+  animation: oa-rise 500ms 120ms cubic-bezier(.2,.7,.2,1) both;
+}
+.oa-ask[hidden] { display: none; }
+.oa-ask-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.oa-ask-title { font-family: var(--oa-head); font-size: 22px; }
+.oa-ask-hint { font-size: 12px; opacity: 0.55; }
+.oa-ask-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: 64ch; }
+.oa-ask-log:empty { display: none; }
+.oa-ask-turn { line-height: 1.6; font-size: 15px; animation: oa-rise 350ms cubic-bezier(.2,.7,.2,1) both; }
+.oa-ask-user { align-self: flex-start; font-weight: 500; opacity: 0.7; }
+.oa-ask-user::before { content: 'you: '; opacity: 0.6; font-weight: 400; }
+.oa-ask-assistant { font-family: var(--oa-head); font-size: 17px; }
+.oa-ask-pending { opacity: 0.55; font-style: italic; }
+.oa-ask-pending::after { content: ''; animation: oa-dots 1.2s steps(4) infinite; }
+@keyframes oa-dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+.oa-ask-error { font-family: inherit; font-size: 14px; opacity: 0.8; }
+.oa-ask-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.oa-ask-chips[hidden] { display: none; }
+.oa-ask-chip, .oa-ask-send {
+  font: inherit; font-size: 13px; color: var(--oa-ink); background: transparent; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--oa-ink) 28%, transparent); border-radius: 999px; padding: 7px 14px;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+.oa-ask-chip:hover, .oa-ask-send:hover { border-color: var(--oa-ink); transform: translateY(-1px); }
+.oa-ask-form { display: flex; gap: 10px; max-width: 64ch; margin-top: 14px; }
+.oa-ask-input {
+  flex: 1; font: inherit; font-size: 15px; color: var(--oa-ink); background: transparent;
+  border: 0; border-bottom: 1px solid color-mix(in srgb, var(--oa-ink) 35%, transparent); padding: 8px 2px; outline: none;
+}
+.oa-ask-input:focus { border-bottom-color: var(--oa-ink); }
+.oa-ask-send { background: var(--oa-ink); color: var(--oa-paper); border-color: var(--oa-ink); }
+.oa-ask-send:disabled { opacity: 0.5; cursor: default; transform: none; }
+/* Hero with the Calypso portrait as a frontispiece */
+/* A tablet held upright. */
+
+/* Drift replay */
+.oa-drift {
+  margin-top: 28px; padding-top: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--oa-ink) 15%, transparent);
+  animation: oa-rise 500ms 60ms cubic-bezier(.2,.7,.2,1) both;
+}
+.oa-drift[hidden] { display: none; }
+.oa-drift-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.oa-drift-title { font-family: var(--oa-head); font-size: 22px; }
+.oa-drift-hint { font-size: 12px; opacity: 0.55; font-variant-numeric: tabular-nums; }
+.oa-drift-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.oa-drift-chart {
+  width: 100%; height: auto; display: block;
+  background: color-mix(in srgb, var(--oa-water) 22%, transparent);
+  border-radius: 4px;
+}
+.oa-drift-ghost { fill: none; stroke: var(--oa-ink); stroke-width: 1; opacity: 0.18; stroke-dasharray: 2 3; }
+.oa-drift-trail { fill: none; stroke: var(--oa-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+
+.oa-drift-fix { fill: var(--oa-ink); opacity: 0.35; }
+.oa-drift-start { fill: var(--oa-paper); stroke: var(--oa-ink); stroke-width: 1.2; }
+.oa-drift-dot { fill: var(--oa-warm); transition: cx 240ms ease, cy 240ms ease; }
+.oa-drift-ring { fill: none; stroke: var(--oa-warm); stroke-width: 1; opacity: 0; transition: cx 240ms ease, cy 240ms ease; }
+
+.oa-drift-controls { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+
+.oa-drift-range { flex: 1; accent-color: var(--oa-warm); }
+.oa-drift-count { font-size: 12px; opacity: 0.6; font-variant-numeric: tabular-nums; min-width: 82px; text-align: right; }
+@media (max-width: 720px) { .oa-drift-body { grid-template-columns: 1fr; gap: 20px; } }
+
+/* Cinematic hero sea */
+/* Deeper water than in the footer: it is the first thing people see. */
+.oa-wave { fill: oklch(0.831 0.043 207.6); } /* the waves keep their own blue */
+.oa-wave-1 { opacity: .06; animation: oa-drift 21s linear infinite; }
+.oa-wave-2 { opacity: .08; animation: oa-drift 15s linear infinite reverse; }
+.oa-wave-3 { opacity: .11; animation: oa-drift 11s linear infinite; }
+@keyframes oa-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.oa-pills { animation: oa-rise 1100ms cubic-bezier(.2,.7,.2,1) both; }
+.oa-pills { animation-delay: 560ms; }
+@keyframes oa-rise { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Listen button */
+.oa-listen { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 4px 12px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 12px; font-style: normal; opacity: .65; cursor: pointer; transition: opacity .2s; }
+.oa-listen:hover, .oa-listen.is-playing { opacity: 1; }
+.oa-field-note .oa-listen, .oa-ask-assistant .oa-listen { display: flex; width: max-content; }
+.oa-listen-bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 10px; }
+.oa-listen-bars i { width: 2px; height: 4px; background: currentColor; border-radius: 1px; }
+.oa-listen.is-playing .oa-listen-bars i { animation: oa-bar 700ms ease-in-out infinite; }
+.oa-listen.is-playing .oa-listen-bars i:nth-child(2) { animation-delay: 120ms; }
+.oa-listen.is-playing .oa-listen-bars i:nth-child(3) { animation-delay: 240ms; }
+@keyframes oa-bar { 50% { height: 10px; } }
+
+/* Mobile polish */
+html { overflow-x: hidden; }
+body { overflow-x: clip; } /* not hidden: that stops sticky table headings */
+img { max-width: 100%; height: auto; }
+@media (max-width: 720px) {
+  .oa-pills { flex-wrap: wrap; gap: 8px; }
+  .oa-stats { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  .oa-ask-form { flex-wrap: wrap; }
+  .oa-ask-input { min-width: 0; flex: 1 1 100%; font-size: 16px; }
+  .oa-ask-send, .oa-listen { min-height: 40px; }
+  .oa-pill { padding: 10px 16px; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) { .oa-wave, .oa-pills { animation: none !important; opacity: 1; } .oa-wave-1{opacity:.06} .oa-wave-2{opacity:.08} .oa-wave-3{opacity:.11} }
+/* Polish pass: sticky nav, abstract, limits note, how-it-works blocks. */
+
+.oa-section, .oa-atlas-section { scroll-margin-top: 64px; }
+
+.oa-topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 24px;
+  background: color-mix(in srgb, var(--oa-paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid color-mix(in srgb, var(--oa-ink) 14%, transparent);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 350ms cubic-bezier(.2,.7,.2,1), opacity 250ms ease;
+}
+.oa-topnav-visible {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+.oa-topnav-brand {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  color: var(--oa-ink);
+  text-decoration: none;
+  flex: none;
+}
+.oa-topnav-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.oa-topnav-links::-webkit-scrollbar { display: none; }
+.oa-topnav-links a {
+  flex: none;
+  font-size: 14px;
+  color: var(--oa-ink);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  opacity: 0.65;
+  transition: opacity 200ms ease, background 200ms ease;
+}
+.oa-topnav-links a:hover { opacity: 1; }
+.oa-topnav-links a.is-active {
+  opacity: 1;
+  background: color-mix(in srgb, var(--oa-ink) 8%, transparent);
+}
+.oa-topnav a:focus-visible,
+.oa-backtop:focus-visible {
+  outline: 2px solid var(--oa-cold);
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  .oa-topnav { padding: 10px 14px; gap: 12px; }
+  .oa-topnav-brand { font-size: 18px; }
+  .oa-topnav-links a { padding: 6px 10px; font-size: 13px; }
+}
+
+.oa-abstract { padding-top: 72px; padding-bottom: 24px; }
+.oa-abstract-lede {
+  font-family: var(--oa-head);
+  font-size: clamp(20px, 2.4vw, 24px);
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+.oa-abstract-aside { font-size: 15px; opacity: 0.7; margin: 0; }
+
+.oa-howto { font-size: 15px; opacity: 0.8; }
+
+.oa-how-block {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--oa-ink) 15%, transparent);
+}
+.oa-how-block h3 {
+  font-family: var(--oa-head);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+.oa-how-block .oa-citations { border-top: 0; padding-top: 0; margin-top: 0; }
+
+.oa-limits { margin: 0; padding-left: 1.2em; }
+.oa-limits li { margin: 0 0 10px; line-height: 1.6; padding-left: 4px; }
+.oa-limits li::marker { color: var(--oa-quiet); }
+
+.oa-backtop {
+  color: inherit;
+}
+
+.oa-pill[aria-disabled="true"] { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto; }
+  .oa-topnav { transition: none; }
+}
+
+/* Color touches */
+.oa-eyebrow { opacity: 1; }
+.oa-how-block h3 { color: var(--oa-orange); }
+#oa-impact, #oa-calypso { background: color-mix(in srgb, var(--oa-warm, var(--oa-accent)) 9%, var(--oa-paper)); }
+.oa-pill-solid:hover { background: color-mix(in srgb, var(--oa-ink) 86%, var(--oa-paper)); border-color: transparent; }
+
+/* ------------------------------------------------------------------
+   Added Nov 2026: Fig. 1 moving, ride it down, and where the data
+   comes from. Same palette and type as everything above.
+   ------------------------------------------------------------------ */
+
+/* Fig. 1: the ten day cycle, moving. Sits where the static diagram
+   was, at the same size and shape, with the same frame. */
+.oa-cycle-anim {
+  aspect-ratio: 2006 / 1108;
+  border-radius: 0 0 6px 6px; /* rounded only where the sea meets the bottom edge */
+  overflow: hidden;
+  background: transparent; /* no white sky: the page shows above the water */
+}
+.oa-f1-day { letter-spacing: 0.5px; }
+.oa-cycle-anim { position: relative; }
+/* Play/pause for the cycle figure: a small outlined square at the start
+   of its caption, like a player control. */
+.oa-f1-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0 10px 0 0;
+  padding: 0;
+  vertical-align: middle;
+  border: 1.5px solid currentColor;
+  border-radius: 8px;
+  background: var(--oa-paper);
+  color: var(--oa-ink);
+  cursor: pointer;
+  transition: background 100ms ease;
+}
+.oa-f1-toggle svg { width: 11px; height: 11px; fill: currentColor; }
+.oa-f1-toggle:hover { background: color-mix(in srgb, var(--oa-ink) 8%, var(--oa-paper)); }
+.oa-f1-toggle:focus-visible { outline: 2px solid var(--oa-cold); outline-offset: 3px; }
+.oa-cycle-anim svg { display: block; width: 100%; height: 100%; }
+.oa-plate figcaption em { font-style: normal; font-variant-numeric: tabular-nums; }
+
+.oa-f1 text { font-family: 'Commissioner', ui-sans-serif, system-ui, sans-serif; }
+.oa-f1-label { font-size: 33px; font-weight: 600; fill: #10647c; }
+.oa-f1-tick { font-size: 30px; fill: #10647c; font-variant-numeric: tabular-nums; }
+.oa-f1-depthname { font-size: 30px; fill: #005860; letter-spacing: 0.5px; }
+.oa-f1-argo { font-size: 33px; font-weight: 600; fill: #98c018; }
+.oa-f1-legendtext { font-size: 29px; fill: #10647c; }
+.oa-f1-num text { font-size: 30px; font-weight: 700; fill: #fff; }
+.oa-f1-num { transition: transform 300ms ease; }
+.oa-f1-num circle { transition: fill 300ms ease; }
+.oa-f1-callout.is-active .oa-f1-num circle { fill: #f8c03c; }
+.oa-f1-callout.is-active .oa-f1-num text { fill: #10647c; }
+.oa-f1-callout .oa-f1-box { transition: stroke 300ms ease, stroke-width 300ms ease; }
+.oa-f1-callout.is-active .oa-f1-box { stroke: #f8c03c; stroke-width: 4; }
+
+.oa-f1-route-ghost { fill: none; stroke: #f8c03c; stroke-width: 7; opacity: 0.3; stroke-linecap: round; }
+.oa-f1-route { fill: none; stroke: #f8c03c; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.oa-f1-curve-ghost { fill: none; stroke-width: 6; opacity: 0.22; stroke-linejoin: round; }
+.oa-f1-curve { fill: none; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+
+.oa-f1-measure { opacity: 0; transition: opacity 250ms ease; }
+.oa-f1-measure.is-on { opacity: 1; }
+.oa-f1-measure-line { stroke: #fff; stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
+.oa-f1-mdot { fill: #fff; stroke: #10647c; stroke-width: 3; }
+.oa-f1-mdot-t { stroke: #f08000; }
+.oa-f1-mdot-s { stroke: #ac5c8c; }
+.oa-f1-mtext { font-size: 28px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: #448098; stroke-width: 5px; }
+
+.oa-f1-signal { opacity: 0.25; transition: opacity 300ms ease; }
+.oa-f1-data { opacity: 0.55; transition: opacity 300ms ease; }
+.oa-f1.is-sending .oa-f1-signal { opacity: 1; animation: oa-f1-blink 900ms ease-in-out infinite; }
+.oa-f1.is-sending .oa-f1-data { opacity: 1; }
+@keyframes oa-f1-blink { 50% { opacity: 0.35; } }
+
+.oa-f1-fish { animation: oa-f1-swim 9s ease-in-out infinite alternate; }
+.oa-f1-fish-b { animation-duration: 7s; animation-delay: -2s; }
+.oa-f1-fish-c { animation-duration: 11s; animation-delay: -5s; }
+@keyframes oa-f1-swim { from { translate: -18px 0; } to { translate: 26px 4px; } }
+.oa-f1-whale { animation: oa-f1-whale 16s ease-in-out infinite alternate; }
+@keyframes oa-f1-whale { from { translate: -12px 6px; } to { translate: 22px -6px; } }
+
+/* The line under the selected float: ride it down, and where its data is from. */
+.oa-src-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-top: 18px; animation: oa-rise 500ms 80ms cubic-bezier(.2,.7,.2,1) both; }
+.oa-src-row[hidden] { display: none; }
+.oa-src-line { margin: 0; flex: 1 1 320px; font-size: 13px; line-height: 1.6; opacity: 0.75; }
+.oa-src-line a, .oa-src-pop a, .oa-sheet-head p a {
+  color: inherit;
+}
+
+.oa-src-pop {
+  position: absolute;
+  z-index: 40;
+  width: min(372px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 18px 20px 16px;
+  background: color-mix(in srgb, var(--oa-water) 14%, var(--oa-paper));
+  color: var(--oa-ink);
+  border: 1px solid color-mix(in srgb, var(--oa-ink) 12%, transparent);
+  border-radius: 14px;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--oa-ink) 8%, transparent), 0 12px 32px color-mix(in srgb, var(--oa-ink) 16%, transparent);
+  animation: oa-pop-in 150ms cubic-bezier(.2,.7,.2,1);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+.oa-src-pop[hidden] { display: none; }
+@keyframes oa-pop-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .oa-src-pop { animation: none; } }
+.oa-src-pop-title { margin: 0 0 8px; font-family: var(--oa-head); font-size: 17px; }
+.oa-src-pop ol { margin: 0; padding-left: 18px; }
+.oa-src-pop li { margin: 0 0 8px; }
+.oa-src-pop li span { display: block; font-size: 12px; opacity: 0.65; }
+.oa-src-pop li.is-used { font-weight: 600; }
+.oa-src-pop li.is-used span { font-weight: 400; opacity: 0.85; }
+.oa-src-pop li::marker { color: var(--oa-quiet); }
+@media (prefers-reduced-motion: reduce) {
+  .oa-src-row, .oa-f1-fish, .oa-f1-whale, .oa-f1.is-sending .oa-f1-signal { animation: none; }
+}
+
+/* Added Nov 2026: the drift replay map. */
+.oa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.oa-dr { overflow: visible; background: transparent !important; }
+.oa-dr-sea { fill: color-mix(in srgb, var(--oa-water) 45%, var(--oa-paper)); }
+.oa-dr-land { fill: var(--oa-paper); stroke: var(--oa-ink); stroke-width: 0.7; stroke-linejoin: round; }
+.oa-dr-grid { stroke: var(--oa-ink); stroke-width: 0.5; stroke-dasharray: 2 3; opacity: 0.22; }
+.oa-dr-coord { font-size: 10px; fill: var(--oa-ink); opacity: 0.7; font-variant-numeric: tabular-nums; }
+.oa-dr-frame { fill: none; stroke: color-mix(in srgb, var(--oa-ink) 30%, transparent); stroke-width: 1; }
+.oa-dr-ghost { fill: none; stroke: var(--oa-ink); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.25; }
+.oa-dr-seg line { stroke-width: 2.6; stroke-linecap: round; }
+.oa-dr-seg, .oa-dr-fix { transition: opacity 300ms ease; }
+.oa-dr-seg.is-later, .oa-dr-fix.is-later { opacity: 0.12; }
+.oa-dr-fix { stroke: var(--oa-paper); stroke-width: 1; cursor: pointer; }
+.oa-dr-fix:hover { stroke: var(--oa-ink); stroke-width: 1.5; }
+.oa-dr-start { fill: var(--oa-paper); stroke: var(--oa-ink); stroke-width: 1.6; }
+.oa-dr-now { stroke: var(--oa-paper); stroke-width: 2; }
+
+.oa-dr-label { font-family: var(--oa-head); font-size: 12px; fill: var(--oa-ink); paint-order: stroke; stroke: var(--oa-paper); stroke-width: 3px; }
+.oa-dr-north path { fill: var(--oa-ink); opacity: 0.75; }
+.oa-dr-north text, .oa-dr-scale text { font-size: 10px; fill: var(--oa-ink); opacity: 0.75; }
+.oa-dr-scale path { fill: none; stroke: var(--oa-ink); stroke-width: 1.4; opacity: 0.75; }
+
+.oa-dr-key { margin: 10px 0 0; font-size: 12px; line-height: 1.6; opacity: 0.7; }
+.oa-dr-key-bar { display: inline-block; width: 46px; height: 5px; border-radius: 3px; vertical-align: middle; margin-right: 4px; background: linear-gradient(90deg, #7fa3a8, #e08e45); }
+
+/* Added 19 Nov 2026: "how do we know?" Every number from the data is a
+   quiet button with a dotted underline; clicking it opens a note in the
+   same style as "where the floats come from". */
+.oa-how {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 200ms ease;
+}
+.oa-how:hover, .oa-how[aria-expanded="true"] { text-decoration-style: solid; text-decoration-color: currentColor; }
+.oa-how:focus-visible { outline: 2px solid var(--oa-cold); outline-offset: 3px; }
+.oa-how-pop { position: fixed; z-index: 70; }
+.oa-how-pop:focus { outline: none; }
+.oa-how-pop p { margin: 0 0 8px; }
+.oa-how-pop .oa-how-pop-foot { margin: 10px 0 0; font-size: 12px; opacity: 0.7; }
+.oa-how-pop .oa-how-pop-foot a { color: inherit; }
+
+/* Added 19 Nov 2026: floats with life (see site/floatLife.js). Each dot
+   bobs, a little squashed at the bottom of the bob; how fast comes from
+   how recently the float reported. The body around it perks up on
+   hover, squashes on press, and dips under with ripples when picked. */
+.oa-float-dot {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: oa-bob var(--oa-bob-dur, 4s) ease-in-out infinite;
+}
+@keyframes oa-bob {
+  0%, 100% { translate: 0 0; scale: 1.06 0.94; }
+  50% { translate: 0 calc(var(--oa-bob-amp, 0.8) * -1px); scale: 0.98 1.02; }
+}
+.oa-float-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+svg:active .is-hovered .oa-float-body { scale: 1.35 0.72; transition-duration: 90ms; }
+.oa-float-body.oa-dive { animation: oa-dive 720ms cubic-bezier(0.3, 0.6, 0.3, 1) both; }
+@keyframes oa-dive {
+  0% { scale: 1.35 0.72; }
+  35% { scale: 0.45; }
+  65% { scale: 0.85 1.35; }
+  82% { scale: 1.1 0.92; }
+  100% { scale: 1; }
+}
+.oa-splash {
+  fill: none;
+  stroke: var(--oa-ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: oa-splash 950ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes oa-splash {
+  from { scale: 0.6; opacity: 0.75; }
+  to { scale: 3.2; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oa-float-dot, .oa-float-body.oa-dive { animation: none; }
+  .oa-float-body { transition: none; }
+  .oa-splash { display: none; }
+}
+
+/* Drift replay while playing: the dot is moved every frame, so no CSS
+   easing on top; the leg being drawn hides its arrow until it lands. */
+
+/* The small "calypso" in the top bar: same face as the big title in the
+   intro (Fraunces italic, light weight, display optical size). */
+.oa-topnav-brand {
+  font-weight: 300;
+  font-variation-settings: 'opsz' 96, 'SOFT' 50;
+  letter-spacing: -0.015em;
+  font-size: 22px;
+}
+.oa-topnav-brand em { font-style: italic; }
+@media (max-width: 720px) { .oa-topnav-brand { font-size: 20px; } }
+
+/* "All sources" at the end of the data line, and the list it opens
+   right underneath (site/sources.js). Plain text, nothing floating. */
+.oa-src-toggle {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.oa-src-toggle:focus-visible { outline: 2px solid var(--oa-cold); outline-offset: 2px; border-radius: 2px; }
+.oa-src-toggle span { display: inline-block; transition: rotate 200ms ease; }
+.oa-src-toggle[aria-expanded="true"] span { rotate: 180deg; }
+.oa-src-list {
+  margin: -12px 0 20px;
+  padding: 2px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.oa-src-list[hidden] { display: none; }
+.oa-src-list ol { margin: 0; padding-left: 18px; }
+.oa-src-list li { margin: 0 0 8px; }
+.oa-src-list li::marker { color: var(--oa-quiet); }
+.oa-src-list li span { display: block; font-size: 12px; opacity: 0.65; }
+.oa-src-list li.is-used { font-weight: 600; }
+.oa-src-list li.is-used span { font-weight: 400; opacity: 0.85; }
+.oa-src-list a { color: inherit; }
+.oa-src-list-foot { margin: 6px 0 0; font-size: 12px; opacity: 0.7; }
+.oa-src-list-foot code { font-family: inherit; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+@media (prefers-reduced-motion: reduce) { .oa-src-toggle span { transition: none; } }
+
+/* Phone-friendly fixes (19 Nov 2026). */
+/* Bigger, invisible tap area around each float dot. */
+/* Top menu: short labels on phones; the full label stays for screen readers. */
+.oa-nav-short { display: none; }
+/* Fig. 1 swipe hint, phones only. */
+.oa-phone-only { display: none; }
+@media (max-width: 640px) {
+  .oa-nav-short { display: inline; }
+  .oa-nav-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Fig. 1 stays readable: shown larger in a strip you swipe sideways. */
+  .oa-cycle-anim { aspect-ratio: auto; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .oa-cycle-anim svg { width: 760px; height: auto; max-width: none; }
+  .oa-phone-only { display: inline; }
+}
+
+/* The data numbers now sit under the map, small and quiet, so the map
+   comes first. Same numbers, same "how do we know?" buttons. */
+.oa-stats.oa-stats-under { margin: 14px auto 0; border-top: none; }
+.oa-stats-under > div { padding: 6px 16px 4px 0; }
+.oa-stats-under dd { font-size: 20px; }
+.oa-stats-under dt { margin-top: 2px; font-size: 13px; }
+@media (max-width: 720px) {
+  .oa-stats.oa-stats-under { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .oa-stats-under dd { font-size: 17px; }
+}
+/* Numbers line up along the top even when a label wraps to two lines. */
+.oa-stats-under > div { flex-direction: column; }
+.oa-stats-under dd { order: -1; }
+
+/* Data readouts in Commissioner (the body font): plain, steady digits
+   instead of the decorative serif ones. (The self-hosted font has no
+   tabular-figure feature, so the tnum setting is a no-op until a full
+   build of the font is used.) Headings and the field note stay in Fraunces. */
+.oa-stats dd {
+  font-family: 'Commissioner', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  letter-spacing: -0.01em;
+}
+.oa-stats-under dd { font-size: 19px; }
+
+@media (max-width: 720px) { .oa-stats-under dd { font-size: 16px; } }
+
+/* Clickable numbers: plain dark ink, nothing extra. A soft light tint
+   fades in behind the number on hover or while its note is open. */
+.oa-how {
+  text-decoration: none;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  border-radius: 4px;
+  background: transparent;
+  transition: background 150ms ease;
+}
+.oa-how:hover, .oa-how[aria-expanded="true"] { background: color-mix(in srgb, var(--oa-water) 55%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--oa-water) 55%, transparent); }
+.oa-stats dd, .oa-stats dd .oa-how { color: var(--oa-ink); }
+@media (prefers-reduced-motion: reduce) { .oa-how { transition: none; } }
+
+
+/* "Ask this float": the suggestions are one quiet line of example
+   questions you can click, not bubbles. */
+.oa-ask-chips { gap: 4px 14px; align-items: baseline; font-size: 13px; }
+.oa-ask-chips::before { content: 'Try:'; opacity: 0.55; }
+.oa-ask-chip {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.oa-ask-chip:hover { transform: none; border: 0; }
+
+/* "Reset" next to "Ask this float": a quiet text button. */
+.oa-ask-reset {
+  padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  font-size: 12px; cursor: pointer; opacity: 0.7;
+ }
+.oa-ask-reset:hover { opacity: 1; }
+.oa-ask-reset[hidden] { display: none; }
+
+/* The bar above the map: the box that finds floats by sea (site/seas.js) on
+   the left, how fresh the data is (site/updated.js) on the right. What was
+   found takes the right side's place, so the map never moves. */
+.oa-find { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; width: 100%; min-height: 40px; margin: 0 0 14px; }
+.oa-find input { box-sizing: border-box; flex: 0 1 280px; min-width: 0; height: 40px; padding: 0 2px; font: inherit; font-size: 16px; color: inherit; background: none; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--oa-ink) 35%, transparent); border-radius: 0; }
+.oa-find input:focus { outline: none; border-bottom: 2px solid var(--oa-ink); }
+.oa-find p { margin: 0; font-size: 14px; }
+/* On the home page the box is folded behind a small button until asked for. */
+.oa-find p button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+@media (max-width: 640px) { .oa-find input, .oa-find p { flex-basis: 100%; } }
+
+/* Map "reset view" button, under the fullscreen button, same style. */
+/* Close (x) at the top right of a pop-up. */
+.oa-panel-close {
+  flex: none; width: 28px; height: 28px; padding: 0;
+  border: 1px solid color-mix(in srgb, var(--oa-ink) 30%, transparent); border-radius: 8px;
+  background: transparent; color: var(--oa-ink);
+  font-family: 'Commissioner', ui-sans-serif, system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1;
+  cursor: pointer;
+}
+.oa-panel-close:hover { border-color: var(--oa-ink); background: color-mix(in srgb, var(--oa-ink) 6%, transparent); }
+.oa-panel-close:focus-visible { outline: 2px solid var(--oa-cold); outline-offset: 2px; }
+
+/* Drift replay, plain (19 Nov 2026): one ink track, small dots, a
+   logbook-style readout with dotted leaders, and the same small square
+   play button as the cycle figure. */
+.oa-dr-seg line { stroke: var(--oa-ink); stroke-width: 1.6; stroke-linecap: round; }
+.oa-dr-fix { fill: var(--oa-paper); stroke: var(--oa-ink); stroke-width: 1; }
+.oa-dr-fix:hover { fill: var(--oa-ink); }
+.oa-dr-now { fill: var(--oa-accent); stroke: var(--oa-ink); stroke-width: 1.2; }
+.oa-drift-log { margin: 0; font-size: 13px; line-height: 1.4; }
+.oa-drift-log > div { display: flex; align-items: baseline; padding: 6px 0; }
+.oa-drift-log dt {
+  text-transform: uppercase;
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+}
+.oa-drift-log dt::after { content: ''; flex: 1; margin: 0 8px; border-bottom: 1px dotted currentColor; transform: translateY(-3px); }
+.oa-drift-log dd { margin: 0; font-family: 'Commissioner', ui-sans-serif, system-ui, sans-serif; font-weight: 500; text-align: right; }
+
+.oa-drift-range { accent-color: var(--oa-ink); }
+.oa-drift-count { min-width: 48px; }
+.oa-dr-key { font-size: 12px; opacity: 0.6; }
+
+/* Thin slider for the drift replay: a hairline track and a small knob. */
+.oa-drift-range { -webkit-appearance: none; appearance: none; height: 16px; background: transparent; cursor: pointer; }
+.oa-drift-range::-webkit-slider-runnable-track { height: 2px; background: color-mix(in srgb, var(--oa-ink) 30%, transparent); border-radius: 1px; }
+.oa-drift-range::-moz-range-track { height: 2px; background: color-mix(in srgb, var(--oa-ink) 30%, transparent); border-radius: 1px; }
+.oa-drift-range::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px; border-radius: 50%; background: var(--oa-ink); border: 2px solid var(--oa-paper); }
+.oa-drift-range::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--oa-ink); border: 2px solid var(--oa-paper); }
+.oa-drift-range:focus-visible { outline: 2px solid var(--oa-cold); outline-offset: 2px; }
+
+/* Drift track play button: the same small square as the cycle figure. */
+.oa-drift-play {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none; width: 26px; height: 26px; padding: 0;
+  border: 1.5px solid currentColor; border-radius: 8px;
+  background: var(--oa-paper); color: var(--oa-ink);
+  cursor: pointer; transition: background 100ms ease;
+}
+.oa-drift-play svg { width: 11px; height: 11px; fill: currentColor; }
+.oa-drift-play:hover { background: color-mix(in srgb, var(--oa-ink) 8%, var(--oa-paper)); }
+.oa-drift-play:focus-visible { outline: 2px solid var(--oa-cold); outline-offset: 3px; }
+
+/* The picked float: no ring, just a gentle wobble on the water. The dot
+   is a little bigger and squishes wider, then taller, in a slow rhythm. */
+.float-marker.is-selected .oa-float-dot { animation: oa-float-wobble 1.6s ease-in-out infinite; }
+@keyframes oa-float-wobble {
+  0%, 100% { translate: 0 0; scale: 1.45 1.3; }
+  25% { translate: 0 -1px; scale: 1.35 1.45; }
+  50% { translate: 0 0; scale: 1.5 1.3; }
+  75% { translate: 0 -1px; scale: 1.35 1.42; }
+}
+@media (prefers-reduced-motion: reduce) { .float-marker.is-selected .oa-float-dot { animation: none; scale: 1.4; } }
+
+/* Small sub-headings ("The data", "Drift replay", "Ask this float"):
+   upright Fraunces, like the main headings, instead of italic. */
+.oa-how-block h3,
+.oa-drift-title,
+.oa-ask-title {
+  font-family: var(--oa-head);
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 96, 'SOFT' 50;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Final polish (19 Nov 2026) ---- */
+
+/* Intro waves: a little more visible. */
+.oa-wave-1 { opacity: .12; }
+.oa-wave-2 { opacity: .16; }
+.oa-wave-3 { opacity: .22; }
+
+/* The same waves along the bottom of the page. */
+.oa-footer { position: relative; overflow: hidden; padding: 120px 24px 56px; color: var(--oa-ink); opacity: 1; font-size: 13px; }
+.oa-footer-sea { position: absolute; inset: 0 0 auto 0; height: 110px; pointer-events: none; }
+.oa-footer-sea svg { width: 200%; height: 100%; display: block; }
+.oa-footer-names { font-family: var(--oa-head); font-size: 22px; font-weight: 400; font-variation-settings: 'opsz' 96, 'SOFT' 50; letter-spacing: -0.01em; color: var(--oa-ink); margin: 0 0 6px; }
+.oa-footer-meta { margin: 0 0 18px; opacity: 0.6; letter-spacing: 0.04em; }
+@media (prefers-reduced-motion: reduce) { .oa-footer-sea .oa-wave { animation: none; } }
+
+/* Section colours fade into each other instead of switching hard. */
+#oa-impact, #oa-calypso { background: linear-gradient(to bottom, var(--oa-paper), color-mix(in srgb, var(--oa-warm) 9%, var(--oa-paper)) 120px, color-mix(in srgb, var(--oa-warm) 9%, var(--oa-paper)) calc(100% - 120px), var(--oa-paper)); }
+
+/* Text a touch bigger. */
+html, body { font-size: 18px; }
+.oa-drift-hint, .oa-ask-hint, .oa-dr-key, .oa-src-line { font-size: 13px; }
+
+/* Section labels (ABSTRACT, THE MAP...): bigger and less squeezed. */
+.oa-eyebrow { font-size: 13px; letter-spacing: 0.2em; font-weight: 600; }
+
+
+
+/* Footer waves at the very bottom, under the names. */
+.oa-footer { padding: 72px 24px 0; }
+.oa-footer-sea { position: static; height: 110px; margin: 12px -24px 0; }
+
+/* ---- 100 floats (13 Dec 2026) ---- */
+
+#map svg:focus { outline: none; }
+#map svg:focus-visible:not(.by-pointer) { outline: 3px solid var(--oa-ink); outline-offset: -3px; }
+
+.is-hovered .oa-float-body { scale: 1.3; }
+.is-faded { opacity: 0.15; }
+
+/* Names on the map stay about the same size when you zoom in. */
+.oa-sea-name { font-size: calc(10px * var(--oa-text, 1)); }
+.oa-line-name { font-size: calc(8px * var(--oa-text, 1)); }
+
+
+/* Tap the ten-day loop or the drift map to play or pause it. */
+.oa-cycle-anim svg, .oa-dr { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+.oa-map-note { box-sizing: border-box; width: 100%; max-width: var(--oa-wide); margin: 14px 0 0; font-size: 14px; }
+.oa-map-note:empty, .oa-map-note[hidden] { display: none; }
+#oa-updated { font-size: 13px; }
+@media (max-width: 720px) {
+  .oa-topnav-links a { padding: 6px 7px; }
+}
+
+/* The pop-up with everything about one float (site/floatSheet.js). */
+.oa-sheet { box-sizing: border-box; width: min(1280px, calc(100vw - 48px)); max-width: none; height: calc(100dvh - 48px); max-height: none; padding: 0; overflow: hidden;
+  color: var(--oa-ink); background: var(--oa-paper); border: 1px solid color-mix(in srgb, var(--oa-ink) 30%, transparent); border-radius: 14px; }
+.oa-sheet[open] { display: flex; flex-direction: column; animation: oa-sheet-in 220ms ease-out; }
+.oa-sheet::backdrop { background: color-mix(in srgb, var(--oa-ink) 45%, transparent); }
+@keyframes oa-sheet-in { from { opacity: 0; translate: 0 14px; } }
+.oa-sheet-head { flex: none; display: flex; align-items: center; gap: 14px; padding: 16px 20px 14px 28px; border-bottom: 1px solid color-mix(in srgb, var(--oa-ink) 14%, transparent); }
+.oa-sheet-head > div:first-child { flex: 1; min-width: 0; }
+/* A float's name is set in the reading font: plain and easy on the eye. */
+.oa-sheet h2 { margin: 0; font-family: 'Commissioner', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: 0; }
+/* It takes the focus when the pop-up opens, for screen readers. */
+.oa-sheet h2:focus { outline: none; }
+.oa-sheet-head p { margin: 3px 0 0; font-size: 13px; }
+/* The row at the top of the pop-up: one height, one corner. */
+.oa-panel-close:is(.oa-sheet-head *, .oa-ride *) { box-sizing: border-box; width: 40px; height: 40px; border-radius: 8px; }
+.oa-pill:is(.oa-sheet-head *, .oa-ride *) { box-sizing: border-box; height: 40px; align-items: center; border-radius: 8px; }
+.oa-sheet-nav { display: none; }
+.oa-sheet-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
+.oa-sheet-main, .oa-sheet aside { overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 24px 28px 40px; }
+.oa-sheet aside { background: color-mix(in srgb, var(--oa-water) 14%, var(--oa-paper)); }
+.oa-sheet h3 { margin: 0; font-size: 22px; }
+
+.oa-tiles { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 18px 24px; }
+.oa-tiles > div { display: flex; flex-direction: column; }
+.oa-tiles dt { font-size: 13px; opacity: 0.7; }
+.oa-tiles dd { margin: 4px 0 2px; font-size: 19px; font-weight: 450; letter-spacing: -0.01em; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.oa-tiles small { font-size: 12px; opacity: 0.7; }
+.oa-first { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 28px; }
+.oa-first figure { margin: 0; }
+/* The newest dive (site/divePicture.js). */
+.oa-dive-water svg { display: block; width: 100%; height: auto; border-radius: 0 0 10px 10px; font-size: 14px; }
+.oa-dive-water text { fill: #fff; font-weight: 600; paint-order: stroke; stroke: rgba(20, 63, 66, 0.55); stroke-width: 3px; stroke-linejoin: round; }
+.oa-dive-water .oa-dive-top { fill: var(--oa-ink); stroke: rgba(255, 255, 255, 0.6); transition: opacity 250ms ease; }
+.oa-dive-sea { animation: oa-dive-sway 12s linear infinite; }
+@keyframes oa-dive-sway { to { transform: translateX(105px); } }
+.oa-dive-bob { transform-origin: 12px 12px; animation: oa-dive-bob 3.2s ease-in-out infinite alternate; }
+@keyframes oa-dive-bob { from { transform: translateY(-0.8px) rotate(-4deg); } to { transform: translateY(1.2px) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .oa-dive-sea, .oa-dive-bob { animation: none; } }
+.oa-dive-mark text { font-size: 12px; font-weight: 400; stroke-width: 2px; }
+.oa-dive-mark path { stroke: #fff; stroke-width: 1.2; opacity: 0.8; }
+.oa-dive-line { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.oa-dive-end { fill: #e66a54; stroke: #fff; stroke-width: 1.6; }
+.oa-dive-water { cursor: pointer; }
+figure.oa-dive figcaption p { flex: 1 0 100%; margin: 0; font-size: 14px; line-height: 1.5; opacity: 0.8; }
+figure.oa-dive figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 12px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.oa-sheet .oa-fold { margin-top: 30px; }
+.oa-sheet .oa-fold[open] > div:last-child { padding-bottom: 28px; }
+.oa-sheet .oa-fold .oa-life { margin-top: 6px; padding-top: 8px; border-top: 0; }
+.oa-sheet .oa-field-note { margin: 0 0 4px; padding: 0; border: 0; max-width: 66ch; font-family: inherit; font-style: normal; font-size: 17px; line-height: 1.55; }
+
+.oa-life, .oa-sheet .oa-drift { margin-top: 32px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--oa-ink) 14%, transparent); }
+.oa-life-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+.oa-life figure { margin: 0; }
+/* The seventh graph has no partner: its words stand beside it. */
+@media (min-width: 900px) {
+  .oa-life figure:last-child:nth-child(odd):not(.is-large) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: center; }
+}
+.oa-life figure.is-large { grid-column: 1 / -1; }
+.oa-life-pic { display: block; box-sizing: border-box; width: 100%; padding: 0; overflow: hidden; cursor: zoom-in; background: #fff; border: 1px solid color-mix(in srgb, var(--oa-ink) 16%, transparent); border-radius: 10px; }
+.is-large .oa-life-pic { cursor: zoom-out; }
+.oa-life-pic:focus-visible { outline: 2px solid var(--oa-cold); outline-offset: 2px; }
+.oa-life-pic img { display: block; width: 100%; height: auto; aspect-ratio: 472 / 390; }
+.oa-life figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; }
+.oa-life figcaption span { display: block; opacity: 0.75; }
+.oa-life figcaption button { margin: 4px 14px 0 0; padding: 4px 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.oa-life .oa-src-line { margin: 22px 0 0; }
+.oa-life .oa-src-line:empty, .oa-life-table:empty { display: none; }
+.oa-depths { overflow-x: auto; }
+.oa-depths table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.oa-depths th, .oa-depths td { padding: 8px 0 8px 14px; text-align: right; white-space: nowrap; font-weight: 400; border-bottom: 1px solid color-mix(in srgb, var(--oa-ink) 12%, transparent); }
+.oa-depths thead th { padding-block: 4px; font-size: 13px; color: color-mix(in srgb, var(--oa-ink) 72%, transparent); }
+.oa-depths thead tr:first-child th { border: 0; }
+.oa-depths th[colspan] { text-align: center; }
+.oa-depths th[rowspan], .oa-depths th[scope="row"] { padding-left: 0; text-align: left; }
+.oa-depths th[rowspan] { vertical-align: bottom; }
+.oa-depths b { font-weight: 600; }
+.oa-life-about { margin: 10px 0 24px; max-width: 80ch; font-size: 13px; line-height: 1.55; opacity: 0.75; }
+.oa-life-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+.oa-life-tools span:empty { display: none; }
+
+.oa-sheet .oa-ask { margin: 0; padding: 0; border: 0; animation: none; min-height: 100%; display: flex; flex-direction: column; }
+.oa-sheet .oa-ask-assistant { font-family: inherit; font-size: 15px; white-space: pre-line; }
+.oa-ask-basis { margin-top: -4px; padding-left: 16px; font-size: 12px; line-height: 1.5; opacity: 0.7; }
+.oa-sheet .oa-ask-chips { flex-direction: column; align-items: flex-start; margin-top: 12px; }
+.oa-sheet .oa-ask-chip { text-align: left; }
+.oa-sheet .oa-src-row { margin-top: 28px; animation: none; }
+
+@media (max-width: 1000px) {
+  .oa-sheet { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  .oa-sheet-head { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+  .oa-sheet-head .oa-life-tools { order: 3; width: 100%; }
+  .oa-sheet-nav { flex: none; display: flex; padding: 0 10px; border-bottom: 1px solid color-mix(in srgb, var(--oa-ink) 14%, transparent); }
+  .oa-sheet-nav button { flex: 1; min-height: 44px; padding: 0; font: inherit; font-size: 14px; color: inherit; background: none; border: 0; cursor: pointer; }
+  .oa-sheet-body { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .oa-sheet-main, .oa-sheet aside { overflow: visible; padding: 20px 16px 28px; }
+  .oa-sheet aside { border: 0; border-top: 1px solid color-mix(in srgb, var(--oa-ink) 14%, transparent); }
+}
+@media (max-width: 720px) {
+  .oa-first { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .oa-life-charts { grid-template-columns: minmax(0, 1fr); }
+  .oa-tiles { grid-template-columns: 1fr 1fr; }
+  .oa-tiles dd { font-size: 17px; }
+  .oa-sheet-head .oa-life-tools select { flex: 1 0 100%; }
+  .oa-sheet-head .oa-life-tools .oa-pill { flex: 1; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .oa-sheet[open] { animation: none; } }
+
+/* The depths of the sea on the map (drawDepths in render/map.js). */
+.oa-depth { fill: #2f7f96; opacity: 0.13; pointer-events: none; animation: oa-depth 900ms ease both; }
+@keyframes oa-depth { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .oa-depth { animation: none; } }
+
+/* The data page. */
+.oa-data-page .oa-atlas-section { padding-top: 96px; padding-bottom: 48px; box-sizing: border-box; }
+.oa-data-page h1 { margin: 0 0 14px; font-family: var(--oa-head); font-weight: 400; font-size: clamp(32px, 4.4vw, 46px); line-height: 1.1; letter-spacing: -0.015em; }
+.oa-data-page :is(.oa-atlas-head, .oa-map-window, .oa-map-note), .oa-pick, .oa-data { max-width: var(--oa-wide); }
+.oa-data-page .oa-map-note { margin-bottom: 28px; }
+
+.oa-data { width: 100%; margin-top: 28px; }
+.oa-data-foot { max-width: 72ch; margin: 20px 0 0; font-size: 13px; line-height: 1.6; opacity: 0.75; }
+
+/* The picked float and what you can take (site/download.js). */
+.oa-take { width: 100%; max-width: var(--oa-wide); margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+.oa-take:empty { display: none; }
+.oa-take .oa-dive-water { cursor: default; }
+.oa-take figure { margin: 0; }
+.oa-take figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; opacity: 0.75; }
+.oa-section .oa-take h2 { margin: 0 0 2px; font-family: 'Commissioner', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: 0; }
+.oa-take-where { margin: 0 0 16px; font-size: 15px; opacity: 0.75; }
+.oa-take select, .oa-life-tools select { box-sizing: border-box; height: 40px; padding: 0 38px 0 18px; font: inherit; font-size: 14px; color: inherit; -webkit-appearance: none; appearance: none; cursor: pointer; border: 1px solid color-mix(in srgb, var(--oa-ink) 30%, transparent); border-radius: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23143f42' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 17px center; }
+:is(.oa-take, .oa-life-tools) select:hover { border-color: var(--oa-ink); }
+:is(.oa-take, .oa-life-tools) select:focus-visible { outline: 2px solid var(--oa-cold); outline-offset: 2px; }
+:is(.oa-take, .oa-life-tools) option { color: var(--oa-ink); background: var(--oa-paper); }
+.oa-take select { width: 100%; margin: 0 0 14px; }
+.oa-fold { border-top: 1px solid color-mix(in srgb, var(--oa-ink) 15%, transparent); }
+.oa-fold:last-of-type { border-bottom: 1px solid color-mix(in srgb, var(--oa-ink) 15%, transparent); }
+.oa-fold summary { padding: 16px 2px; font-size: 16px; cursor: pointer; }
+.oa-fold summary::marker { color: var(--oa-quiet); }
+.oa-fold ol { max-width: 68ch; margin: 2px 0 22px; padding-left: 24px; font-size: 15px; line-height: 1.6; }
+.oa-fold li { margin-bottom: 8px; }
+.oa-fold li::marker { color: var(--oa-quiet); }
+.oa-life-tools .oa-pill:disabled { opacity: 0.5; cursor: default; }
+.oa-save-types :is(button, a) { width: 100%; display: flex; align-items: center; gap: 16px; padding: 13px 2px; font: inherit; font-size: 15px; text-align: left; color: inherit; background: none; border: 0; border-top: 1px solid color-mix(in srgb, var(--oa-ink) 15%, transparent); cursor: pointer; }
+.oa-save-types b { flex: none; width: 92px; font-weight: 600; }
+.oa-save-types span { opacity: 0.75; }
+.oa-save-types :is(button, a)::after { content: '\2193'; margin-left: auto; color: var(--oa-quiet); transition: translate 160ms ease; }
+.oa-save-types :is(button, a):hover:not(:disabled) b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.oa-save-types :is(button, a):hover:not(:disabled)::after { translate: 0 3px; }
+.oa-save-types :is(button, a):focus-visible { outline: 2px solid var(--oa-cold); outline-offset: 2px; }
+.oa-save-types a { text-decoration: none; box-sizing: border-box; }
+.oa-save-types a::after { content: '\2197'; }
+.oa-save-types button:disabled { opacity: 0.5; cursor: default; }
+.oa-save-note { min-height: 1.4em; margin: 12px 0 8px; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+
+@media (max-width: 720px) {
+  .oa-data-page .oa-atlas-section { padding: 84px 14px 110px; }
+  .oa-take { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+
+/* The seashells on the waves (site/shells.js). */
+.oa-footer-sea { position: relative; }
+.oa-shells { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.oa-shells div { position: absolute; top: 0; left: 0; will-change: transform; }
+.oa-shells div svg { display: block; width: auto; height: auto; overflow: visible; }
+.oa-shell { fill: var(--fill); stroke: var(--line); stroke-width: 0.9; stroke-linejoin: round; }
+.oa-shell-ribs { fill: none; stroke: var(--line); stroke-width: 0.9; stroke-linecap: round; opacity: 0.6; }
+
+/* Ride it down: a quiet window over the page. */
+.oa-ride {
+  width: min(720px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 22px 26px 18px;
+  border: 1px solid color-mix(in srgb, var(--oa-ink) 30%, transparent);
+  border-radius: 14px;
+  background: var(--oa-paper);
+  color: var(--oa-ink);
+  box-sizing: border-box;
+  overflow: auto;
+}
+.oa-ride[open] { animation: oa-rise 400ms cubic-bezier(.2,.7,.2,1) both; }
+.oa-ride::backdrop { background: color-mix(in srgb, var(--oa-ink) 45%, transparent); }
+.oa-ride-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.oa-ride-title { font-size: 24px; font-weight: 500; line-height: 1.2; }
+.oa-ride-body { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; align-items: start; }
+.oa-ride-zone { margin: 4px 0 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
+.oa-ride-depth { margin: 2px 0 10px; font-weight: 400; font-size: 60px; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.oa-ride-depth small { font-size: 22px; opacity: 0.6; }
+.oa-ride-vals { display: flex; gap: 32px; margin: 0 0 14px; }
+.oa-ride-vals > div { display: flex; flex-direction: column-reverse; }
+.oa-ride-vals dt { font-size: 13px; opacity: 0.6; margin-top: 2px; }
+.oa-ride-vals dd { margin: 0; font-weight: 450; font-size: 19px; font-variant-numeric: tabular-nums lining-nums; }
+.oa-ride-note { margin: 0; min-height: 4.8em; font-size: 16px; line-height: 1.5; }
+.oa-ride-note.is-in { animation: oa-rise 450ms cubic-bezier(.2,.7,.2,1) both; }
+.oa-ride-chart { display: block; width: 100%; height: auto; }
+.oa-ride-ghost { fill: none; stroke: var(--oa-paper); stroke-width: 1; opacity: 0.35; stroke-linejoin: round; }
+.oa-ride-line { fill: none; stroke: var(--oa-paper); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.oa-ride-now { stroke: var(--oa-paper); stroke-width: 0.8; stroke-dasharray: 3 3; opacity: 0.8; }
+.oa-ride-mark { stroke: var(--oa-paper); stroke-width: 0.6; stroke-dasharray: 1 3; opacity: 0.45; }
+.oa-ride-axis { font-size: 10px; fill: var(--oa-ink); opacity: 0.6; font-variant-numeric: tabular-nums; }
+.oa-ride-controls { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.oa-ride-play { min-width: 74px; justify-content: center; }
+.oa-ride-range { flex: 1; accent-color: var(--oa-ink); }
+.oa-ride-marks { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); column-gap: 18px; border-top: 1px solid color-mix(in srgb, var(--oa-ink) 15%, transparent); }
+.oa-ride-marks button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: var(--oa-ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--oa-ink) 10%, transparent);
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 250ms ease;
+}
+.oa-ride-marks button:hover, .oa-ride-marks button.is-passed { opacity: 1; }
+.oa-ride-marks b { font-weight: 500; font-variant-numeric: tabular-nums lining-nums; }
+.oa-ride-foot { margin: 14px 0 0; font-size: 11px; line-height: 1.5; opacity: 0.6; }
+@media (max-width: 640px) {
+  .oa-ride { padding: 18px 16px 14px; }
+  .oa-ride-body { grid-template-columns: 1fr; gap: 12px; }
+  .oa-ride-chart { max-width: 200px; margin: 0 auto; }
+  .oa-ride-depth { font-size: 48px; }
+  .oa-ride-note { min-height: 4.6em; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .oa-ride[open], .oa-ride-note.is-in { animation: none; } }
+.oa-ride-open { margin: 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; white-space: nowrap; }
+
+/* Every link, and every button that reads like one, looks the same: blue
+   ink, and a thin underline on hover. The light blue tint is only for what
+   opens a "How do we know?" note (.oa-how). */
+#oa-updated { color: color-mix(in srgb, var(--oa-cold) 75%, var(--oa-ink)); }
+:is(.oa-section a, .oa-footer a, .oa-src-line a, .oa-src-pop a, .oa-src-list a, .oa-sheet-head p a, .oa-backtop, .oa-src-toggle, .oa-ask-chip, .oa-ask-reset, .oa-find p button, .oa-life figcaption button, .oa-ride-open, .oa-f1-save):not(.oa-pill, .oa-save-types a) {
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: color-mix(in srgb, var(--oa-cold) 75%, var(--oa-ink));
+  text-decoration: none;
+  transition: background 150ms ease, box-shadow 150ms ease;
+}
+:is(.oa-section a, .oa-footer a, .oa-src-line a, .oa-src-pop a, .oa-src-list a, .oa-sheet-head p a, .oa-backtop, .oa-src-toggle, .oa-ask-chip, .oa-ask-reset, .oa-find p button, .oa-life figcaption button, .oa-ride-open, .oa-f1-save):not(.oa-pill, .oa-save-types a):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+/* Text you read can be copied. Things you press or drag can't, so a click on
+   the map or the table never leaves a blue smear. */
+.oa-map-window, #oa-list, .oa-dive-water, .oa-fold summary, .oa-cycle-anim, .oa-dr, #oa-take button { -webkit-user-select: none; user-select: none; }
+::selection { color: var(--oa-ink); background: color-mix(in srgb, var(--oa-water) 70%, transparent); }
+
+/* Something is being worked on (busy() in site/save.js): a plain spinner. */
+.is-busy::after, .oa-save-types button.is-busy::after { content: ''; display: inline-block; box-sizing: border-box; width: 14px; height: 14px; margin-left: 10px; vertical-align: -2px; border: 2px solid color-mix(in srgb, var(--oa-ink) 22%, transparent); border-top-color: var(--oa-ink); border-radius: 50%; animation: oa-busy 800ms linear infinite; }
+.oa-save-types button.is-busy::after { margin-left: auto; flex: none; }
+.oa-save-types button.is-busy, .oa-life-tools .oa-pill.is-busy { opacity: 1; }
+@keyframes oa-busy { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .is-busy::after { animation-duration: 3s !important; } }
+
+/* The line about a download goes under the buttons, so nothing jumps. */
+.oa-life-tools span { order: 9; flex: 1 0 100%; contain: inline-size; text-align: right; }
+
+/* The data page under the map: the floats in a list, and the picked one. */
+.oa-pick { width: 100%; margin-top: 4px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 36px; align-items: stretch; }
+.oa-pick-list { position: relative; display: flex; flex-direction: column; min-height: 400px; }
+.oa-pick .oa-find { min-height: 0; margin: 0 0 8px; }
+.oa-pick .oa-find input { flex: 1 0 100%; }
+#oa-found:empty { display: none; }
+#oa-list { position: relative; flex: 1 1 0; min-height: 0; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--oa-cold) 45%, transparent) transparent; list-style: none; }
+#oa-list:empty::before { content: 'No float matches that.'; display: block; padding: 14px 2px; font-size: 14px; opacity: 0.75; }
+#oa-list button { box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 10px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+#oa-list button:hover { background: color-mix(in srgb, var(--oa-water) 30%, transparent); }
+#oa-list button[aria-current] { background: color-mix(in srgb, var(--oa-water) 62%, transparent); }
+#oa-list button:focus-visible { outline: 2px solid var(--oa-cold); outline-offset: -2px; }
+#oa-list i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+#oa-list span:last-child { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+#oa-list b { display: block; font-weight: 400; }
+#oa-list small { display: block; font-size: 12px; opacity: 0.7; }
+.oa-pick .oa-take { margin: 0; scroll-margin: 70px 0 24px; }
+.oa-take.is-empty :is(figure, .oa-save-types, .oa-save-note) { display: none; }
+@media (max-width: 900px) { .oa-pick { grid-template-columns: minmax(0, 1fr); gap: 28px; } .oa-pick-list { min-height: 0; } #oa-list { flex: none; height: min(300px, 60vh); overscroll-behavior: auto; } .oa-take select { height: 44px; font-size: 16px; }
+  /* Here the list says enough: the card comes when a float is picked. */
+  .oa-take.is-empty { display: none; } }
+
+/* The intro, with the Calypso portrait as a frontispiece. */
+.oa-hero {
+  box-sizing: border-box;
+  min-height: 100svh; /* just the window, so the sea at its foot is seen */
+  display: flex;
+  align-items: center;
+  padding: 72px 24px 132px;
+  background: var(--oa-paper);
+  color: var(--oa-ink);
+}
+.oa-hero-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+.oa-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin: 0 0 24px;
+  animation: oa-rise 900ms cubic-bezier(.2,.7,.2,1) both;
+}
+.oa-hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--oa-warm);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--oa-warm) 60%, transparent);
+  animation: oa-ping 2.4s ease-out infinite;
+}
+@keyframes oa-ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--oa-warm) 55%, transparent); }
+  100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--oa-warm) 0%, transparent); }
+}
+.oa-hero-title {
+  margin: 0;
+  font-size: clamp(64px, calc(52px + 7vw), 172px);
+  font-weight: 300;
+  line-height: 0.95;
+  animation: oa-rise 1100ms 80ms cubic-bezier(.2,.7,.2,1) both;
+}
+.oa-hero-title em { font-style: italic; }
+.oa-hero-sub {
+  display: block;
+  margin-top: 20px;
+  font-size: clamp(20px, 2.15vw, 35px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  max-width: 26ch;
+  opacity: 0.85;
+}
+.oa-hero-lede {
+  margin: 36px 0 0;
+  max-width: 54ch;
+  font-size: var(--oa-body);
+  line-height: 1.65;
+  opacity: 0.8;
+  animation: oa-rise 1100ms 200ms cubic-bezier(.2,.7,.2,1) both;
+}
+.oa-hero-badge { margin-top: 56px; opacity: 0.5; }
+.oa-hero-badge:empty { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .oa-hero *, .oa-hero-dot { animation: none !important; }
+}
+.oa-hero-grid.oa-hero-inner { max-width: var(--oa-wide); display: grid; grid-template-columns: minmax(0, 1fr) clamp(180px, 24vw, 440px); gap: clamp(36px, 5vw, 96px); align-items: center; }
+.oa-hero-portrait { margin: 0; justify-self: end; width: 100%; animation: oa-portrait-in 1400ms 240ms cubic-bezier(.2,.7,.2,1) both; }
+.oa-hero-portrait img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: 2px; filter: sepia(0.28) saturate(0.85) contrast(1.02);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--oa-ink) 12%, transparent), 0 18px 28px -22px color-mix(in srgb, var(--oa-ink) 40%, transparent);
+  transition: transform 900ms cubic-bezier(.2,.7,.2,1), filter 900ms ease;
+}
+.oa-hero-portrait:hover img { transform: translateY(-4px) rotate(-0.4deg); filter: sepia(0.12) saturate(0.95) contrast(1.02); }
+.oa-hero-portrait figcaption { margin-top: 12px; font-size: 13px; opacity: 0.6; }
+.oa-hero-portrait figcaption em { font-family: 'Fraunces', Georgia, serif; }
+@keyframes oa-portrait-in {
+  from { opacity: 0; transform: translateY(18px); clip-path: inset(100% 0 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+/* A tablet held upright. */
+@media (min-width: 721px) and (orientation: portrait) { .oa-hero { min-height: min(100svh, 820px); } }
+@media (max-width: 720px) {
+  .oa-hero-grid.oa-hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .oa-hero-portrait { max-width: 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oa-hero-portrait { animation: none; }
+}
+.oa-hero { position: relative; overflow: hidden; }
+.oa-hero-inner { position: relative; z-index: 1; }
+.oa-hero-sea { position: absolute; inset: auto 0 0 0; height: 300px; pointer-events: none; opacity: 0; animation: oa-sea-in 1800ms 400ms ease-out forwards; }
+.oa-hero-sea > svg { width: 200%; height: 100%; display: block; }
+/* Deeper water than in the footer: it is the first thing people see. */
+.oa-hero-sea .oa-wave-1 { opacity: .16; } .oa-hero-sea .oa-wave-2 { opacity: .2; } .oa-hero-sea .oa-wave-3 { opacity: .3; }
+@keyframes oa-sea-in { to { opacity: 1; } }
+.oa-hero-title em { display: inline-block; animation: oa-rise 1100ms cubic-bezier(.2,.7,.2,1) both; }
+.oa-hero-sub, .oa-hero-lede { animation: oa-rise 1100ms cubic-bezier(.2,.7,.2,1) both; }
+.oa-hero-sub { animation-delay: 180ms; }
+.oa-hero-lede { animation-delay: 320ms; }
+.oa-hero-portrait a { color: inherit; text-decoration: none; }
+.oa-hero-portrait figcaption a { display: inline; }
+.oa-hero-portrait figcaption a:hover { text-decoration: underline; }
+@media (max-width: 720px) {
+  .oa-hero { min-height: auto; padding-top: 76px; padding-bottom: 150px; }
+  .oa-hero-title { font-size: clamp(56px, 18vw, 102px); }
+  .oa-hero-sub { font-size: 18px; }
+  .oa-hero-kicker { font-size: 11px; letter-spacing: 0.07em; }
+  .oa-hero-portrait { margin: 0 auto; width: 100%; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oa-hero-title em, .oa-hero-sub, .oa-hero-lede, .oa-hero-sea { animation: none !important; opacity: 1; }
+}
+
+/* Everything, on both pages, starts and ends at the same two edges: the title,
+   the text, the figures, the map and the downloads. */
+.oa-section-inner { max-width: var(--oa-wide); padding-left: 0; padding-right: 0; }
+.oa-atlas-head p { max-width: none; }
+.oa-section { padding-top: clamp(56px, 6.25vw, 96px); padding-bottom: clamp(56px, 6.25vw, 96px); }
+.oa-section-inner > p:not(.oa-citations, .oa-calypso-source, .oa-abstract-lede, .oa-abstract-aside), .oa-atlas-head p, .oa-how-block p:not(.oa-citations, .oa-data-status), .oa-limits li { font-size: var(--oa-body); }
+.oa-section h2 { margin-bottom: 26px; font-size: clamp(32px, calc(23.5px + 2.1vw), 62px); text-wrap: balance; }
+.oa-section .oa-take h2 { margin-bottom: 2px; font-size: 24px; }
+.oa-how-block h3 { font-size: clamp(22px, 1.8vw, 31px); }
+.oa-data-page h1 { font-size: clamp(32px, calc(23.5px + 2.1vw), 62px); text-wrap: balance; }
+.oa-section-inner p, .oa-plate figcaption { text-wrap: pretty; }
+.oa-sheet { width: min(1360px, calc(100vw - 48px)); }
+@media (max-width: 720px) { .oa-line-name { display: none; } }
+
+/* Sources and notes: smaller than the text, but easy to read. */
+.oa-section-inner .oa-citations, .oa-section-inner .oa-calypso-source, .oa-data-status, .oa-src-list, .oa-src-line, .oa-life .oa-src-line, .oa-data-foot, .oa-abstract-aside, .oa-plate figcaption, .oa-map-note, #oa-updated, .oa-footer { font-size: clamp(15px, calc(13.9px + 0.12vw), 16.5px); line-height: 1.6; }
+.oa-section-inner .oa-citations, .oa-section-inner .oa-calypso-source, .oa-src-line, .oa-data-foot { opacity: 0.85; }
+.oa-src-list li span, .oa-src-list-foot { font-size: 14px; }
+.oa-footer-names { font-size: 26px; }
+.oa-f1.is-still, .oa-f1.is-still * { transition: none !important; }
+.oa-f1-save { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; white-space: nowrap; }
+footer.oa-footer > p > a.oa-backtop { color: var(--oa-orange); }
+
+/* Before a float is picked on the data page: a small square note beside the
+   list. (On narrow screens there is none.) */
+@media (min-width: 901px) {
+  .oa-take.is-empty { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+  .oa-take.is-empty .oa-take-what { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; width: 270px; aspect-ratio: 1; padding: 28px; text-align: center; border: 1px solid color-mix(in srgb, var(--oa-ink) 16%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--oa-water) 14%, var(--oa-paper)); }
+  .oa-take.is-empty h2 { margin-bottom: 8px; font-size: 22px; }
+  .oa-take.is-empty .oa-take-where { margin: 0; line-height: 1.5; }
+}
+
+/* One deep saffron orange, so the eye has somewhere to go: the labels, the
+   small headings in Methods, the menu link you are on and the dot at the very top. Nowhere else. */
+:root { --oa-head: 'Fraunces', Georgia, serif; --oa-orange: #cb4d12; }
+.oa-hero-dot { background: var(--oa-orange); }
+.oa-eyebrow { margin-bottom: 10px; font-size: clamp(15px, 1.15vw, 20px); letter-spacing: 0.15em; font-weight: 600; color: var(--oa-orange); }
+.oa-eyebrow::before { content: '\00B7\00A0\00A0'; }
+.oa-topnav-links a.is-active { color: var(--oa-orange); background: color-mix(in srgb, var(--oa-orange) 14%, transparent); }
+
+/* The home page's big sections, each a whole screen like the intro: heading,
+   text on the left, picture on the right, as large as the window's height
+   leaves room for. `--used` is everything above and below the picture. On
+   narrow or upright screens they stack. */
+.oa-split, .oa-split-pic { width: 100%; max-width: var(--oa-wide); }
+.oa-split-pic .oa-map-window:not(:fullscreen) { box-sizing: border-box; }
+.oa-split-text > :first-child { margin-top: 0; }
+.oa-screen > .oa-atlas-head { margin-bottom: 0; }
+.oa-section-inner .oa-split-text > p:not(.oa-citations) { font-size: var(--oa-body); }
+@media (min-width: 1001px) and (orientation: landscape) {
+  .oa-screen { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 54px); padding-top: 28px; padding-bottom: 28px; scroll-margin-top: 54px; }
+  .oa-screen > .oa-section-inner { width: 100%; }
+  .oa-screen h2 { margin-bottom: 20px; }
+  .oa-screen .oa-split-text { margin-bottom: 0; }
+  .oa-split { display: grid; grid-template-columns: minmax(0, 1fr) clamp(480px, calc((100svh - var(--used)) * var(--shape)), 64%); gap: clamp(32px, 3.2vw, 56px); align-items: start; }
+  .oa-split-map { --used: 350px; --shape: 2; }
+  .oa-split-cycle { --used: 350px; --shape: 1.81; }
+  .oa-split-impact { --used: 330px; --shape: 1.364; }
+  .oa-split-top { --used: 230px; --shape: 2; align-items: center; }
+  .oa-split-top .oa-atlas-head { margin-bottom: 48px; }
+  .oa-split .oa-plate { margin: 0; }
+  .oa-screen .oa-split-text p:not(.oa-citations) { font-size: clamp(16px, calc(11.5px + 0.42vw), 20px); line-height: 1.6; }
+  .oa-screen .oa-video-grid { gap: clamp(24px, 2.6vw, 44px); margin: 8px 0 0; }
+}

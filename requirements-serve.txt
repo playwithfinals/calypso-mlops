@@ -1,0 +1,10 @@
+# Runtime dependencies for the QC service (used by the Dockerfile).
+# Versions are pinned: the model file was trained with exactly these.
+fastapi==0.168.3
+uvicorn==0.58.0
+pydantic==2.14.4
+scikit-learn==1.10.0
+numpy==2.5.5
+joblib==1.6.0
+gsw==3.6.23
+PyYAML==6.0.5

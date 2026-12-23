@@ -1,0 +1,100 @@
+# Every night at 11:59 pm in India: fresh Argo data, committed to the repo. The
+# site reads this file from GitHub, so new data is live within minutes, with
+# no republishing in Lovable. It is meant to run for years without anyone.
+#
+# The file is src/calypso/data/argo_sample.json, the 100 floats on the map, kept
+# up to date by scripts/build-floats.ts. If Argo can't be read, it waits and tries again; if it still can't,
+# yesterday's file stays and the run shows as failed. Nothing is committed unless
+# the tests and the build pass. Lovable builds from lovable-sync, so the job
+# commits there and then brings main to the same commit.
+# Run it by hand: Actions > Daily data > Run workflow.
+
+name: Daily data
+
+on:
+  # schedule removed in this copy; run by hand until the pipeline is set up
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write # to keep this schedule switched on
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  due:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # GitHub switches schedules off after 60 days without activity in the
+      # repo. The nightly commits should prevent that; this makes sure.
+      - name: Keep the schedule on
+        continue-on-error: true
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/refresh-data.yml/enable"
+
+      # If this check itself fails, the update runs.
+      - id: due
+        run: |
+          since=$(date -u -d "6 hours ago" +%FT%TZ)
+          messages=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=lovable-sync&since=$since" --jq '.[].commit.message' || true)
+          if [ "${{ github.event.schedule }}" = "29 21 * * *" ] && grep -q "^Daily data (" <<< "$messages"; then
+            echo "Tonight's data is already in."
+          else
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+  refresh:
+    needs: due
+    if: needs.due.outputs.run == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: lovable-sync
+          fetch-depth: 0
+
+      # A fixed version, so a new release can't break a night's update.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile || (sleep 60 && bun install --frozen-lockfile)
+
+      # Writes nothing unless it has 100 complete floats.
+      - name: 100 floats
+        run: |
+          for wait in 300 900 1800 0; do
+            if bun scripts/build-floats.ts; then break; fi
+            if [ "$wait" = 0 ]; then exit 1; fi
+            echo "Argo didn't answer; trying again in $wait seconds."
+            sleep "$wait"
+          done
+          python3 pipeline/fingerprint.py --stamp
+          python3 pipeline/fingerprint.py
+
+      - name: Test and build
+        run: |
+          bun run test
+          bun run build
+          git checkout -- src/routeTree.gen.ts 2>/dev/null || true
+
+      - name: Commit
+        run: |
+          git add src/calypso/data/argo_sample.json
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Daily data ($(date -u +%F))"
+          git pull --rebase origin lovable-sync
+          git push origin HEAD:lovable-sync
+          git fetch origin main
+          if git merge-base --is-ancestor origin/main HEAD; then
+            git push origin HEAD:main
+          else
+            echo "::warning::main has commits lovable-sync doesn't; main was left alone."
+          fi

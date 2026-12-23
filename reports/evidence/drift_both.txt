@@ -1,0 +1,11 @@
+$ python -m mlops.monitor   # normal traffic
+requests: 80   flagged: 1.3%   status: WATCH
+  n_levels                 PSI  0.201  (watch)
+  stuck_salinity_frac      PSI  0.099
+  deep_t_mean              PSI  0.058
+
+$ python -m mlops.monitor   # every salinity lowered by 0.25
+requests: 80   flagged: 45.0%   status: DRIFT
+  deep_s_mean              PSI  4.685  <-- drift
+  n_levels                 PSI  0.201  (watch)
+  stuck_salinity_frac      PSI  0.099

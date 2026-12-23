@@ -1,0 +1,130 @@
+{
+  "dataset": {
+    "source": "live GDAC (https direct)",
+    "generated_at": "2026-12-14T08:05Z",
+    "sha256": "9361dff4b9a510775b74cb405058f7b15237be647e147ad8e8d62d7897ae5106",
+    "floats": 100,
+    "readings": 77666
+  },
+  "experiment1_coverage_old_context": {
+    "warm": {
+      "present": 32,
+      "of": 100,
+      "pct": 32
+    },
+    "cold": {
+      "present": 59,
+      "of": 100,
+      "pct": 59
+    },
+    "salty": {
+      "present": 21,
+      "of": 100,
+      "pct": 21
+    },
+    "fresh": {
+      "present": 18,
+      "of": 100,
+      "pct": 18
+    }
+  },
+  "floats_missing_at_least_one_extreme_old": {
+    "count": 97,
+    "of": 100,
+    "pct": 97
+  },
+  "old_context_error_when_using_best_available_value": {
+    "warmT": {
+      "mean": 0.02347999999999999,
+      "max": 0.6999999999999993,
+      "missed": 66
+    },
+    "coldT": {
+      "mean": 0.00396,
+      "max": 0.12,
+      "missed": 15
+    },
+    "saltyS": {
+      "mean": 0.03426000000000009,
+      "max": 0.40500000000000114,
+      "missed": 69
+    },
+    "freshS": {
+      "mean": 0.006759999999999664,
+      "max": 0.06700000000000017,
+      "missed": 72
+    }
+  },
+  "experiment2_oracle_accuracy": {
+    "none": {
+      "correct": 0,
+      "of": 800,
+      "pct": 0
+    },
+    "old": {
+      "correct": 469,
+      "of": 800,
+      "pct": 58.6
+    },
+    "new": {
+      "correct": 800,
+      "of": 800,
+      "pct": 100
+    }
+  },
+  "experiment2_per_question": {
+    "surfaceT": {
+      "label": "Temperature nearest the surface",
+      "none": 0,
+      "old": 100,
+      "new": 100
+    },
+    "deepestP": {
+      "label": "Deepest reading (pressure)",
+      "none": 0,
+      "old": 100,
+      "new": 100
+    },
+    "warmT": {
+      "label": "Warmest temperature",
+      "none": 0,
+      "old": 34,
+      "new": 100
+    },
+    "warmP": {
+      "label": "Depth of the warmest reading",
+      "none": 0,
+      "old": 32,
+      "new": 100
+    },
+    "coldT": {
+      "label": "Coldest temperature",
+      "none": 0,
+      "old": 85,
+      "new": 100
+    },
+    "coldP": {
+      "label": "Depth of the coldest reading",
+      "none": 0,
+      "old": 59,
+      "new": 100
+    },
+    "saltyS": {
+      "label": "Highest salinity",
+      "none": 0,
+      "old": 31,
+      "new": 100
+    },
+    "freshS": {
+      "label": "Lowest salinity",
+      "none": 0,
+      "old": 28,
+      "new": 100
+    }
+  },
+  "context_size_chars": {
+    "old_mean": 1306,
+    "new_mean": 1468,
+    "overhead_pct": 12.4
+  }
+}

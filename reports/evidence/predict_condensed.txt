@@ -1,0 +1,14 @@
+# clean real profile
+HTTP 200  flag=ok  anomaly_score=0.03  threshold=0.78
+          spike_salinity=0.01  pressure_violations=0  latency_ms=11.93
+
+# same profile, one bad salinity reading
+HTTP 200  flag=suspect  anomaly_score=1.0  threshold=0.78
+          spike_salinity=1.498  pressure_violations=0  latency_ms=10.14
+
+# same profile, pressure samples out of order
+HTTP 200  flag=suspect  anomaly_score=0.97  threshold=0.78
+          spike_salinity=0.01  pressure_violations=3  latency_ms=10.53
+
+# invalid input: salinity list too short
+HTTP 422  validation error: the three lists must have the same length

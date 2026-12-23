@@ -1,0 +1,162 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,xcolor,array}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\definecolor{accent}{HTML}{1B5E8A}
+\definecolor{muted}{HTML}{5F6B76}
+\definecolor{navy}{HTML}{0B2A43}
+\definecolor{sky}{HTML}{8EC5E8}
+\definecolor{wave1}{HTML}{DCEFFA}
+\definecolor{wave2}{HTML}{BADFF3}
+\definecolor{wave3}{HTML}{95CDEC}
+\definecolor{wave4}{HTML}{70B9E2}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.35cm}\hspace{0.45cm}{\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}}
+\setbeamertemplate{footline}{\hspace{0.45cm}{\tiny\color{muted}Guide: Ms. Sandyarani Vadlamudi \quad|\quad Bhavishya Srivastava and Akhil Naidu \quad|\quad NHCE \hfill \insertframenumber\hspace{0.5cm}}\vspace{0.25cm}}
+\newcommand{\shot}[2][]{\includegraphics[#1]{figures/#2}}
+\newcommand{\capt}[1]{{\scriptsize\itshape\color{muted}#1}}
+\setlength{\leftmargini}{1.1em}
+\setbeamerfont{itemize/enumerate body}{size=\normalsize}
+\begin{document}
+
+{
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \begin{scope}[shift={(current page.south west)}]
+    \foreach \i/\c/\o/\a in {0/wave1/0.9/0.28, 1/wave2/0.55/0.22, 2/wave3/0.25/0.18, 3/wave4/0.0/0.14}{
+      \fill[\c] (0,0) -- (0,{\o}) -- plot[domain=0:16,samples=120] ({\x},{\o+\a*sin(\x*38+\i*70)}) -- (16,0) -- cycle;
+    }
+  \end{scope}
+  \node[inner sep=0pt,anchor=north west] at ($(current page.north west)+(0.7,-0.6)$) {\includegraphics[height=1.15cm]{figures/nhce_logo.jpeg}};
+  \node[anchor=north east,text=muted,align=right] at ($(current page.north east)+(-0.7,-0.6)$) {\small Machine Learning Operations (24AIM54), Fifth Semester\\[2pt] \small\textbf{Semester End Examination (SEE)} \; | \; 2026-27};
+  \node[anchor=west,text=accent] at ($(current page.west)+(0.9,1.5)$) {{\fontsize{44}{48}\selectfont\bfseries CALYPSO}};
+  \node[anchor=west,text=black!85,align=left,text width=13.8cm] at ($(current page.west)+(0.9,0.15)$) {{\Large\bfseries MLOps Pipeline for Automated Sensor Fault Detection in Argo Ocean Float Data}};
+  \node[anchor=south west,text=black!85] at ($(current page.south west)+(0.9,2.45)$) {\small\textbf{Bhavishya Srivastava} (1NH24AI197) \;\; \textbf{Akhil Naidu} (1NH24AI221)};
+  \node[anchor=south west,text=muted] at ($(current page.south west)+(0.9,1.95)$) {\footnotesize Guide: Ms. Sandyarani Vadlamudi, Senior Assistant Professor};
+  \node[anchor=south west,text=muted] at ($(current page.south west)+(0.9,1.5)$) {\footnotesize Dept.\ of AI \& ML, New Horizon College of Engineering};
+\end{tikzpicture}
+\end{frame}
+}
+\setcounter{framenumber}{0}
+
+% ---------- 1
+\begin{frame}{MLOps pipeline for Argo sensor quality control}
+\begin{columns}[T]
+\begin{column}{0.27\textwidth}
+\textbf{\color{accent}Project type A}\\
+Real Argo profiles, synthetic fault labels.\\[0.3cm]
+\textbf{\color{accent}Goal}\\
+Flag profiles whose sensor readings look faulty.\\[0.3cm]
+\textbf{\color{accent}Strongest area}\\
+Tracked experiments and an automatic release gate.
+\end{column}
+\begin{column}{0.71\textwidth}
+\shot[width=\textwidth]{workflow.png}\\[0.25cm]
+{\small\textbf{\color{accent}ROC-AUC 0.966 \;|\; recall 0.883 \;|\; FP rate 0.053}}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------- 2
+\begin{frame}{Dataset, reproducibility and environment}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{itemize}\setlength{\itemsep}{0.25cm}
+\item 1,500 rows from 100 real Argo profiles
+\item Five injected faults, fixed seed, same hash on every build
+\item Split by float: 70 train, 30 test
+\item Pinned requirements and Dockerfile
+\item API key from the environment only
+\end{itemize}
+\end{column}
+\begin{column}{0.44\textwidth}
+\shot[width=0.8\textwidth]{s_docker.png}\\
+\capt{Dockerfile, key lines}\\[0.35cm]
+\shot[width=\textwidth]{s_secret.png}\\
+\capt{Secret search over tracked files: nothing found}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------- 3
+\begin{frame}{Versioning, orchestration and experiment tracking}
+\begin{columns}[T]
+\begin{column}{0.36\textwidth}
+\begin{itemize}\setlength{\itemsep}{0.25cm}
+\item Feature branches merged into main
+\item 17 MLflow runs
+\item Registry: \texttt{calypso-qc} v1, alias \texttt{champion}
+\item Model card holds dataset and model hashes
+\end{itemize}
+\end{column}
+\begin{column}{0.60\textwidth}
+\shot[width=0.8\textwidth]{s_git.png}\\
+\capt{git log --graph --oneline --all}\\[0.3cm]
+\shot[width=0.8\textwidth]{s_registry.png}\\
+\capt{MLflow model registry}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------- 4
+\begin{frame}{Testing and continuous integration}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\begin{itemize}\setlength{\itemsep}{0.25cm}
+\item 37 tests, all passing
+\item The release gate is a test: a weaker model fails CI
+\item Retraining must reproduce the committed metrics
+\end{itemize}\vspace{0.3cm}
+\shot[width=0.85\textwidth]{s_pytest.png}\\
+\capt{pytest summary}
+\end{column}
+\begin{column}{0.50\textwidth}
+\shot[width=0.9\textwidth]{s_ci.png}\\
+\capt{Steps in .github/workflows/mlops.yml}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------- 5
+\begin{frame}{Deployment, monitoring and lessons}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\textbf{\color{accent}Test requests to the service}\\[0.1cm]
+\shot[width=\textwidth]{s_predict.png}\\[0.35cm]
+\textbf{\color{accent}Drift monitor}\\[0.1cm]
+\shot[width=\textwidth]{s_drift.png}
+\end{column}
+\begin{column}{0.37\textwidth}
+\textbf{\color{accent}Lessons}
+\begin{itemize}\setlength{\itemsep}{0.2cm}
+\item The release gate stopped a first model with too many false alarms. We tightened the threshold and retrained.
+\item A malformed payload now gets a clean 422, covered by a test.
+\item Testing as a container exposed a missing package early.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------- 6 (backup, not presented)
+\begin{frame}[fragile]{Repository and how to run it}\small
+\textbf{\color{accent}Run it}
+\begin{verbatim}
+make install      # create the environment
+make data         # rebuild the 1,500-row dataset
+make train        # search, track, gate, register
+make test         # 37 tests
+export QC_API_KEY=<your own value>
+make serve        # http://127.0.0.1:8000/docs
+make drift        # drift check on the inference log
+\end{verbatim}
+Docker: \texttt{docker build -t calypso-qc .} then \texttt{docker run -p 8000:8000 -e QC\_API\_KEY=<value> calypso-qc}
+\end{frame}
+\end{document}

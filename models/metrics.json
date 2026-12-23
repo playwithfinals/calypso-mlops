@@ -1,0 +1,83 @@
+{
+  "model_family": "random_forest",
+  "feature_set": "all",
+  "features_used": [
+    "n_levels",
+    "pressure_violations",
+    "sal_grad_var",
+    "sal_grad_max_abs",
+    "spike_salinity",
+    "spike_temperature",
+    "density_inversions",
+    "density_inversion_max",
+    "temp_inversions",
+    "stuck_salinity_frac",
+    "deep_s_mean",
+    "deep_t_mean",
+    "deep_s_std"
+  ],
+  "params": {
+    "n_estimators": 300,
+    "max_depth": null
+  },
+  "cv_roc_auc": 0.9694,
+  "threshold": 0.78,
+  "test": {
+    "roc_auc": 0.9661,
+    "average_precision": 0.9835,
+    "precision": 0.9707,
+    "recall": 0.8833,
+    "f1": 0.925,
+    "false_positive_rate": 0.0533,
+    "precision_at_5pct_prevalence": 0.4657,
+    "recall_ci95_by_float": [
+      0.837,
+      0.93
+    ],
+    "false_positive_rate_ci95_by_float": [
+      0.0,
+      0.15
+    ],
+    "confusion_matrix": {
+      "tn": 142,
+      "fp": 8,
+      "fn": 35,
+      "tp": 265
+    },
+    "recall_by_fault": {
+      "drift_offset": 0.55,
+      "pressure_fault": 1.0,
+      "spike": 1.0,
+      "stuck": 0.9667,
+      "temp_step": 0.9
+    }
+  },
+  "latency": {
+    "p50_ms": 11.67,
+    "p95_ms": 12.93
+  },
+  "gate": {
+    "limits": {
+      "roc_auc_min": 0.95,
+      "recall_min": 0.8,
+      "false_positive_rate_max": 0.08,
+      "latency_p95_ms_max": 50
+    },
+    "passed_checks": {
+      "roc_auc": true,
+      "recall": true,
+      "false_positive_rate": true,
+      "latency_p95_ms": true
+    },
+    "passed": true
+  },
+  "data": {
+    "instances": 1500,
+    "floats": 100,
+    "train_instances": 1050,
+    "test_instances": 450,
+    "faulty_share": 0.6667,
+    "dataset_sha256": "70857b9c1c227a67a5bc0d121123789d64eeb3505ae0eeaaaa833a8c08fbabb5"
+  },
+  "seed": 42
+}

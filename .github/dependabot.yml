@@ -1,0 +1,15 @@
+# Security fixes only (site and data pipeline): a PR appears only when a
+# dependency has a known vulnerability, so there's no weekly version-bump
+# noise to look after. Takes effect once Dependabot is enabled on GitHub.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0 # 0 = no version bumps; security updates still come
+  - package-ecosystem: "pip"
+    directory: "/pipeline"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0 # 0 = no version bumps; security updates still come

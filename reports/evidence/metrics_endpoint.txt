@@ -1,0 +1,4 @@
+qc_requests_total 80
+qc_errors_total 0
+qc_flagged_total 1
+qc_request_latency_ms_sum 977.96

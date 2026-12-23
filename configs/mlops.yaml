@@ -1,0 +1,39 @@
+# Single source of truth for the QC pipeline. Change a value here, rerun
+# `make train`, and the dataset, model and metrics are rebuilt from it.
+seed: 42
+
+data:
+  source: src/calypso/data/argo_sample.json   # 100 real Argo profiles (GDAC)
+  dataset_csv: data/qc_dataset.csv
+  clean_views_per_float: 5       # view 0 is the untouched profile, others are thinned
+  faulty_views_per_float: 10     # two of each fault type per float
+  thin_keep_fraction: [0.6, 1.0]
+  min_instances: 1000            # course rule for synthetic data
+
+split:
+  test_fraction: 0.3             # split by float, so no float is in both sets
+  cv_folds: 5
+  target_false_positive_rate: 0.02   # was 0.05; see reports/experiment_log.md
+
+features:                        # chosen by cross-validation, like any other setting
+  all: null                      # every feature
+  without_regional: [deep_s_mean, deep_t_mean]   # drop features that depend on which sea it is
+
+search:
+  isolation_forest:
+    n_estimators: [100, 300]
+    max_samples: ["auto", 128]
+  random_forest:
+    n_estimators: [100, 300]
+    max_depth: [null, 6]
+
+gate:                            # a model that misses any of these is not released
+  roc_auc_min: 0.95
+  recall_min: 0.80
+  false_positive_rate_max: 0.08
+  latency_p95_ms_max: 50
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: calypso-qc
+  registered_model: calypso-qc

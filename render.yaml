@@ -1,0 +1,11 @@
+# Free cloud deployment (Render.com): New > Blueprint > pick this repo.
+# The service builds the Dockerfile and checks /health. Set QC_API_KEY in the Render dashboard if you want one.
+services:
+  - type: web
+    name: calypso-qc
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: QC_API_KEY
+        sync: false

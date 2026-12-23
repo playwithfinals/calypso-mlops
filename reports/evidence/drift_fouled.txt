@@ -1,0 +1,14 @@
+requests: 80   flagged: 45.0%   status: DRIFT
+  deep_s_mean              PSI  4.685  <-- drift
+  n_levels                 PSI  0.201  (watch)
+  stuck_salinity_frac      PSI  0.099
+  deep_t_mean              PSI  0.058
+  sal_grad_max_abs         PSI  0.056
+  sal_grad_var             PSI  0.053
+  spike_salinity           PSI  0.049
+  spike_temperature        PSI  0.049
+  density_inversion_max    PSI  0.047
+  deep_s_std               PSI  0.044
+  pressure_violations      PSI  0.000
+  density_inversions       PSI  0.000
+  temp_inversions          PSI  0.000

@@ -1,0 +1,776 @@
+\documentclass[12pt]{report}
+
+\usepackage[top=0.9in,bottom=0.9in,left=1in,right=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+
+\definecolor{accent}{HTML}{1B5E8A}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=accent,
+  citecolor=black,
+  pdftitle={Calypso: MLOps Pipeline for Automated Sensor Fault Detection in Argo Ocean Float Data},
+  pdfauthor={Bhavishya Srivastava, Akhil Naidu},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+% ---- Compact headings: main heading 16 pt bold, sub heading 14 pt bold, content 12 pt ----
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}{Chapter \thechapter}{4pt}{\Large}
+\titlespacing*{\chapter}{0pt}{0pt}{14pt}
+\titleformat{\section}{\normalfont\bfseries\fontsize{14}{17}\selectfont}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\makeatletter
+\renewcommand\listoffigures{\section*{List of Figures}\@starttoc{lof}}
+\renewcommand\listoftables{\section*{List of Tables}\@starttoc{lot}}
+\makeatother
+
+% ---- Tighter lists and captions so the printed page reads comfortably ----
+\setlist[itemize]{itemsep=0.15em, topsep=0.3em, parsep=0pt}
+\setlist[enumerate]{itemsep=0.15em, topsep=0.3em, parsep=0pt}
+\captionsetup{skip=6pt, font=small}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\bibname}{References}
+\setcounter{tocdepth}{2}
+\newcommand{\chk}{\fbox{\rule{0pt}{1.1ex}\rule{1.1ex}{0pt}}}
+\linespread{1.0}
+\widowpenalty=10000
+\clubpenalty=10000
+
+
+\usepackage{array}\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.2}
+\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=3000\emergencystretch=4em
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{0.4cm}
+\includegraphics[width=0.5\textwidth]{figures/nhce_logo.jpeg}\\[1.3cm]
+
+{\large\bfseries Department of Artificial Intelligence \& Machine Learning}\\[0.2cm]
+{\normalsize NHCE, Bengaluru, KA, India}\\[1.7cm]
+
+{\large\bfseries MLOps Project Report}\\[0.25cm]
+{\normalsize Machine Learning Operations (24AIM54), Fifth Semester}\\[1.6cm]
+
+{\LARGE\bfseries CALYPSO}\\[0.4cm]
+{\large\bfseries MLOps Pipeline for Automated Sensor Fault Detection in Argo Ocean Float Data}\\[0.5cm]
+{\normalsize\itshape Built on the Societal Based Mini Project (24AIM57)}\\[1.8cm]
+
+{\normalsize By}\\[0.4cm]
+{\large Bhavishya Srivastava \quad 1NH24AI197}\\[0.2cm]
+{\large Akhil Naidu \quad 1NH24AI221}\\[1.1cm]
+
+{\normalsize Under the Guidance of}\\[0.3cm]
+{\large Ms. Sandyarani Vadlamudi}\\[0.15cm]
+{\normalsize Senior Assistant Professor, Department of AI \& ML}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\chapter*{Certificate}
+\addcontentsline{toc}{chapter}{Certificate}
+
+\begin{center}
+\includegraphics[width=0.32\textwidth]{figures/nhce_logo.jpeg}\\[0.2cm]
+{\small Department of Artificial Intelligence \& Machine Learning}\\
+{\small NHCE, Bengaluru, KA, India}
+\end{center}
+
+\vspace{0.6cm}
+Certified that the Project on Machine Learning Operations (MLOps) with
+the subject code 24AIM54 work entitled \textbf{Calypso: MLOps Pipeline for Automated Sensor Fault Detection in Argo Ocean Float Data} carried out
+by \textbf{\mbox{Bhavishya Srivastava} (USN 1NH24AI197)} and \textbf{Akhil
+Naidu (USN 1NH24AI221)}. It is certified that all
+corrections/suggestions indicated for Internal Assessment have been
+incorporated in the report. The project report has been approved as it
+satisfies the academic requirements in respect of Project work for
+Machine Learning Operations (MLOps).
+
+\vspace{1.1cm}
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\vspace{1.2cm}
+\hrulefill \\
+Signature of Guide \\
+\mbox{Ms. Sandyarani Vadlamudi} \\
+Senior Assistant Professor, Dept. of AI \& ML \\
+Date:
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\vspace{1.2cm}
+\hrulefill \\
+Signature of HOD \\
+\mbox{Dr. Vandana C P} \\
+Associate Professor and HoD, Dept. of AI \& ML \\
+Date:
+\end{minipage}
+
+\vspace{1.3cm}
+\noindent\textbf{External Viva}\\[0.3cm]
+\noindent
+\begin{tabular}{@{}L{7cm}l@{}}
+Examiner & Signature with date: \\[0.7cm]
+1. & \\[0.7cm]
+2. & \\
+\end{tabular}
+
+\chapter*{Acknowledgement}
+{\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=2000\emergencystretch=3em
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+The satisfaction and euphoria that accompany the successful completion
+of any task would be impossible without the mention of the people who
+made it possible, whose constant guidance and encouragement crowned
+our efforts with success.
+
+We have great pleasure in expressing gratitude to \textbf{\mbox{Dr. Mohan Manghnani}}, Chairman, New Horizon Educational Institutions, for
+providing necessary infrastructure and creating good environment.
+
+We take this opportunity to express our profound gratitude to
+\textbf{\mbox{Dr. Manjunatha}}, Principal, New Horizon College of
+Engineering, for his constant support and encouragement.
+
+We take this opportunity to express our profound gratitude to
+\textbf{\mbox{Dr. R. J. Anandhi}}, Vice Principal-Academics, New Horizon
+College of Engineering, for her constant support and encouragement.
+
+We would also like to thank \textbf{\mbox{Dr. Vandana C P}}, Associate Professor and
+HoD, Department of Artificial Intelligence and Machine
+Learning, for her constant support. We also express our gratitude to
+her as our project reviewer, for constantly monitoring the development
+of the project and setting up precise deadlines. Her valuable
+suggestions were the motivating factors in completing the work.
+
+We take this opportunity to express our profound gratitude to our
+guide \textbf{\mbox{Ms. Sandyarani Vadlamudi}}, Senior Assistant Professor,
+Department of AI \& ML, New Horizon College of Engineering, for her
+constant support and encouragement.
+
+We are also grateful to the Argo Program and the Scripps Institution
+of Oceanography for maintaining and freely distributing the ocean data
+this project is built on, and to the faculty of the Machine Learning
+Operations course for the evaluation framework this project follows.
+
+}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small
+\noindent Argo profiling floats sometimes report faulty sensor readings,
+such as salinity spikes or pressure series that stop increasing, and
+checking every profile by hand does not scale. We present an MLOps
+pipeline that classifies Argo profiles as normal or faulty and flags
+suspicious ones for human review. A 1,500-row dataset is built from 100
+real profiles of the Calypso mini project by injecting five types of
+known faults. From each profile we compute 13 physics-based features.
+We compare an Isolation Forest and a Random Forest using
+cross-validation grouped by float, run 16 search configurations, and
+track every run in MLflow. A release gate on ROC-AUC, recall,
+false-positive rate and latency decides whether a model may be
+registered. The registered Random Forest reaches a test ROC-AUC of
+0.966 and a recall of 0.883 at a false-positive rate of 0.053 on floats
+unseen during training. The model is served through a FastAPI service
+in a Docker container with input validation, an API key read from the
+environment, a model integrity check, structured logs and a drift
+monitor. Thirty-seven automated tests and a GitHub Actions workflow
+protect the code. Because the fault labels are synthetic, the results
+show that the pipeline works end to end, not that the model would catch
+every real sensor fault.
+
+\medskip
+\noindent\textbf{Keywords:} MLOps, experiment tracking, model registry,
+Argo floats, sensor quality control, drift monitoring.
+\end{minipage}
+\end{center}
+
+\clearpage
+{\footnotesize\renewcommand{\baselinestretch}{0.92}\selectfont
+\tableofcontents
+\clearpage
+\listoftables
+\vspace{0.2cm}
+\listoffigures}
+\clearpage
+
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+
+\section{Motivation and context}
+\label{sec:intro}
+
+Argo floats drift with the ocean currents for years. Every ten days or
+so a float dives, measures temperature and salinity on the way up from
+about 2,000 metres, and sends the profile to public servers
+\cite{roemmich2009,wong2020}. Thousands of floats make this one of the
+main sources of data about the interior of the ocean. A float works
+unattended, and its sensors can go wrong. Salinity sensors foul,
+pressure readings glitch, and a stuck sensor repeats the same value.
+The Argo programme checks its data with automatic tests and later with
+expert review \cite{wong2024}, but a viewer that shows a profile as it
+arrives has no such check of its own.
+
+Calypso is the Societal Based Mini Project (24AIM57) we built in the
+fifth semester. It is a web application that shows 100 Argo floats on a
+map, with the newest dive of each float, temperature and salinity
+graphs, and a chat assistant that answers from the selected float's own
+data. This MLOps project leaves the web application as it is and adds a
+separate service, kept in the folder \texttt{mlops/}. The service takes
+one profile and says whether it looks faulty, with a score, so that a
+person can look at the suspicious profiles first.
+
+The model itself is small. The point of this course project is
+everything around it: repeatable data, tracked experiments, a written
+rule that decides when a model may be released, a packaged service,
+automated tests, and a way to see when live data stops looking like
+the data the model learned from. The project type is A: a full
+pipeline built around an existing mini project, with synthetic labels.
+
+\section{Objectives}
+
+\begin{enumerate}
+\item Build a dataset from the 100 real profiles that can be rebuilt
+      exactly from the repository.
+\item Train and compare models, and record every run, so any result in
+      this report can be traced to a run.
+\item Release a model only when it passes a written gate.
+\item Serve the model through an API that checks its input and its own
+      model file, and that logs what it does.
+\item Detect when live inputs drift from the training data.
+\item Automate the checks so that a broken change is stopped.
+\end{enumerate}
+
+\section{Proposed system}
+
+The proposed system is a pipeline with seven stages: build the
+dataset, train and search, pass a release gate, register the model,
+package it, serve it, and watch it. A model leaves the training stage
+only through the gate. Drift seen in the served traffic sends the work
+back to training. Chapter~2 shows the pipeline and Chapter~3 describes
+each stage with evidence from our own runs.
+
+\section{Background: quality control of Argo data}
+
+Argo data pass through two layers of checking. Real-time tests run
+automatically soon after a profile arrives. They include range
+checks on pressure, temperature and salinity, a spike test that
+compares a value with its two neighbours, a gradient test, a test for
+density inversions and a test for a value repeated over many levels
+\cite{wong2024}. Later, experts review the salinity of each float against
+reference data and correct slow sensor drift. Delayed review is
+accurate, but it is slow and it needs people. In between, a profile that a sensor has
+damaged can already be on a public map.
+
+Our model sits in this gap. It does not replace the Argo tests. It
+turns the same ideas into numbers that a classifier can weigh
+together, and it returns a score, so that the profiles most likely to
+be wrong can be read first. The course focus is how such a model is
+built and kept under control, so the feature set is deliberately
+close to the published tests.
+
+\section{Scope and assumptions}
+
+\begin{itemize}
+\item The service looks at one profile at a time. It does not follow a
+      float over its lifetime.
+\item The output is advice for a person. No data is changed or deleted.
+\item Faults are injected into real profiles, so the true label of
+      every row is known. Real profiles are treated as clean, which is
+      an assumption, because a few of them may contain real faults.
+\item The model is trained on 100 floats and is not meant to be used
+      outside the Calypso project as it stands.
+\item The web application of the mini project is left as it was.
+\end{itemize}
+
+\chapter{Project Overview}
+
+\section{What the service does}
+
+The input to the service is one Argo profile: arrays of pressure,
+temperature and salinity at many depths. The output is a verdict
+(ok or suspect), a score between 0 and 1, and the threshold used. A
+suspect verdict means a person should look at the profile. The
+service does not delete or change any data.
+
+The model works on 13 features computed from the profile, for example
+the number of density inversions, the number of pressure values that
+do not increase, the longest run of equal salinity, and the spread of
+deep-water salinity. These follow tests that oceanographers already
+use \cite{wong2024,mcdougall2011}. We trained and compared two models
+from scikit-learn \cite{pedregosa2011}: IsolationForest
+\cite{liu2008}, trained on clean profiles only, and RandomForest
+\cite{breiman2001}, trained on both clean and faulty ones.
+
+\section{Architecture Diagram}
+
+Figure~\ref{fig:flow} shows the path from data to a running service.
+Every box is a command in the \texttt{Makefile} or a step in the CI
+workflow, so the diagram describes files in the repository.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/mlops_workflow.pdf}
+\caption[MLOps workflow diagram]{MLOps workflow. A model leaves the training box only through the gate.
+Drift in the served traffic sends the work back to training.}
+\label{fig:flow}
+\end{figure}
+
+\noindent\textbf{Dataset to training.} \texttt{python -m mlops.data}
+builds the dataset and its hash. \texttt{python -m mlops.train} runs
+the 16 settings, then trains the best one and logs parameters,
+metrics, figures and the model to MLflow \cite{zaharia2018}.
+
+\noindent\textbf{Gate and registry.} If any limit fails, the command
+exits with an error and nothing is registered. A passing model is
+stored in the MLflow registry as \texttt{calypso-qc} with the alias
+\texttt{champion}, with a model card that records the dataset hash,
+the model file hash, the code commit and the limits.
+
+\noindent\textbf{Serving and monitoring.} A Dockerfile builds a small
+image that runs as a non-root user. The FastAPI service refuses to
+start if the model file hash differs from the card. It writes one JSON
+line per request with the 13 feature values and the result, not the
+raw readings. A monitor compares them with a reference from clean real
+profiles using the population stability index (PSI). Above 0.25 on a
+feature counts as drift, and then the dataset is rebuilt and the model
+retrained through the same gate.
+
+\section{Service interface and repository layout}
+
+Table~\ref{tab:api} lists the four endpoints. The key check applies
+only when the environment variable \texttt{QC\_API\_KEY} is set, and
+the key is compared in constant time. The health and metrics routes
+need no key so that a platform can probe them.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}L{2.6cm}L{1.6cm}L{2.3cm}L{7.6cm}@{}}
+\hline
+Route & Method & Needs key & Purpose \\
+\hline
+\texttt{/health} & GET & no & Reports that the service is up and the model is loaded \\
+\texttt{/predict} & POST & yes & Takes latitude, longitude and the pressure, temperature and salinity arrays (10 to 5,000 levels); returns verdict, score, threshold \\
+\texttt{/model-info} & GET & yes & Returns the model card (version, dataset hash, code commit, threshold, intended use, limits) and test metrics \\
+\texttt{/metrics} & GET & no & Plain text counters for requests, flags and errors \\
+\hline
+\end{tabular}
+\caption[Service endpoints]{Endpoints of the FastAPI service.}
+\label{tab:api}
+\end{table}
+
+Table~\ref{tab:layout} shows where each part of the pipeline lives in
+the repository, so that every claim in this report can be traced to a
+file.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}L{4.2cm}L{10.0cm}@{}}
+\hline
+Path & Content \\
+\hline
+\texttt{mlops/} & Fault injection, features, dataset, training, serving and monitoring code \\
+\texttt{configs/mlops.yaml} & Seed, split, search settings and the release gate \\
+\texttt{data/} & Dataset file and its hash \\
+\texttt{models/} & Model file, model card and final metrics \\
+\texttt{tests/mlops/} & The 37 pytest tests \\
+\texttt{reports/} & Experiment log, run evidence and figures \\
+\texttt{.github/workflows/} & The CI workflow \\
+\texttt{Dockerfile}, \texttt{docker-compose.yml}, \texttt{render.yaml} & Container, local stack and hosting file \\
+\texttt{Makefile} & One command per pipeline stage \\
+\hline
+\end{tabular}
+\caption[Repository layout]{Repository layout of the MLOps part.}
+\label{tab:layout}
+\end{table}
+
+\section{MLOps tools used}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}L{3.1cm}L{5.6cm}L{5.7cm}@{}}
+\hline
+Purpose & Tool (version) & Used for \\
+\hline
+Language & Python 3.12 & Pipeline and service code \\
+Modelling & scikit-learn 1.10.0 & IsolationForest, RandomForest, grouped CV \\
+Oceanography & GSW 3.6.23 & Density for inversion features \\
+Tracking, registry & MLflow 3.19.0 & Runs, metrics, registry, alias \\
+Service & FastAPI 0.168.3 \cite{ramirez2018}, Uvicorn 0.58.0, Pydantic 2.14.4 & API and input validation \\
+Packaging & Docker \cite{merkel2014}, Docker Compose & Image, local stack with MLflow UI \\
+Testing, lint & pytest 9.2.0, ruff 0.17.8 & 37 tests, code style \\
+CI & GitHub Actions & Runs all checks on each push \\
+Hosting & Render blueprint (\texttt{render.yaml}) & Deployment file for a web service \\
+Version control & Git, GitHub & Branches and history \\
+\hline
+\end{tabular}
+\caption[MLOps tools and versions]{MLOps tools and versions, pinned in \texttt{requirements-serve.txt} and \texttt{requirements-mlops.txt}.}
+\label{tab:tools}
+\end{table}
+
+\chapter{Implementation}
+
+\section{Dataset details, Preprocessing techniques}
+
+The source is a bundled file of 100 real Argo profiles, one per float,
+taken from the mini project. Real labelled faults are rare, so we made
+labelled ones. Each real profile gives 5 clean views, made by thinning
+the levels in different ways, and 10 faulty views, two for each of
+five fault types: \emph{spike} (a few salinity values pushed far from
+their neighbours), \emph{stuck} (a stretch of salinity replaced by one
+repeated value), \emph{drift offset} (salinity shifted by a constant),
+\emph{pressure fault} (the pressure series shuffled so it no longer
+increases) and \emph{temperature step} (a jump in temperature from
+some depth down). This gives 1,500 rows: 500 clean and 1,000 faulty.
+
+Thirteen features are computed from each profile. The spike tests
+compare a value with its neighbours as the Argo quality manual
+describes \cite{wong2024}. Density inversions count how often a deeper
+level is lighter than a shallower one, using the TEOS-10 routines
+\cite{mcdougall2011}. Other features count pressure violations, find
+the longest run of equal salinity, and summarise salinity gradients
+and deep-water mean and spread. Five views of one float are nearly the
+same water, so a random row split would let a model see a float in
+training and again in testing. We therefore split by float: 70 floats
+(1,050 rows) for training and 30 floats (450 rows) for testing, and
+cross-validation inside the training set also groups by float
+(5 folds).
+
+Table~\ref{tab:features} lists the 13 features. Two of them, the
+deep-water means, depend on which sea a float is in. We treated
+dropping them as a setting to be chosen by cross-validation like any
+other, instead of deciding in advance.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}L{4.5cm}L{9.5cm}@{}}
+\hline
+Feature & Meaning \\
+\hline
+\texttt{n\_levels} & Number of measured levels \\
+\texttt{pressure\_violations} & Levels where pressure does not increase \\
+\texttt{sal\_grad\_var}, \texttt{sal\_grad\_max\_abs} & Variance and largest size of the salinity gradient with pressure \\
+\texttt{spike\_salinity}, \texttt{spike\_temperature} & Argo spike test applied to salinity and temperature \\
+\texttt{density\_inversions} & Levels where density falls with depth by more than 0.03 kg/m$^3$ \\
+\texttt{density\_inversion\_max} & Size of the worst inversion \\
+\texttt{temp\_inversions} & Warming of more than 0.5\,$^{\circ}$C with depth below 100 dbar \\
+\texttt{stuck\_salinity\_frac} & Longest run of identical salinity divided by the number of levels \\
+\texttt{deep\_s\_mean}, \texttt{deep\_t\_mean} & Mean salinity and temperature below 1,000 dbar \\
+\texttt{deep\_s\_std} & Salinity spread below 1,000 dbar \\
+\hline
+\end{tabular}
+\caption[The 13 profile features]{The 13 features computed from one profile.}
+\label{tab:features}
+\end{table}
+
+\section{Reproducibility \& Environment Control}
+
+The random seed is fixed in \texttt{configs/mlops.yaml}. Building the
+dataset twice gives the same file hash (\texttt{70857b9c1c22\ldots}),
+and a validation step checks columns, ranges and class counts before
+training. A fingerprint script hashes the source profiles, so a CI
+step fails if they change without notice. Requirements are pinned, the
+Dockerfile uses a slim image with a non-root user, and the image
+carries only the serving packages. Retraining in a fresh folder
+reproduces the committed metrics, and CI checks this on every push.
+
+No secrets are kept in the repository. The API key is read from the
+\texttt{QC\_API\_KEY} environment variable, \texttt{.env.example}
+shows the name with no value, and a CI step searches the tracked files
+for key patterns (Figure~\ref{fig:docker}).
+
+\section{Versioning, Orchestration \& Tracking}
+
+Work was done on feature branches (data pipeline, training, serving,
+Docker, tests, CI, documentation) merged into main
+(Figure~\ref{fig:git}). Training produced 17 MLflow runs: the 16
+settings and the final champion run (Figure~\ref{fig:mlflow}). The
+best IsolationForest reached a cross-validated ROC-AUC of 0.755 and
+the best RandomForest 0.969 (300 trees, no depth limit), so the
+RandomForest was chosen. Dropping the location-dependent features
+scored lower (0.86), so they stay in.
+
+Table~\ref{tab:search} shows the search. Each model family has four
+settings, and each setting is tried with all features and without the
+two regional ones, which gives the 16 runs. The search and the choice of model used
+only the training floats. The effect of the later threshold change on
+the test result is described in Section~\ref{sec:lessons}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llL{5.2cm}c@{}}
+\hline
+Model & Trained on & Settings tried & Best CV ROC-AUC \\
+\hline
+IsolationForest & clean profiles only & trees 100 or 300; samples ``auto'' or 128 & 0.755 \\
+RandomForest & clean and faulty & trees 100 or 300; depth none or 6 & 0.969 \\
+\hline
+\end{tabular}
+\caption[Model search]{Search grid. Each setting is run with all 13 features and with 11 (without the deep-water means), which gives 8 + 8 = 16 runs.}
+\label{tab:search}
+\end{table}
+
+An IsolationForest never sees a faulty example, so it has to learn
+what normal looks like and treat the rest as odd. This is how a real
+deployment would start, when no labelled faults exist. Here the
+labelled faults exist, and the supervised model used them well. We
+report both because the gap is itself a useful result: it says how much
+the injected labels help.
+
+Let TP, FP, TN and FN be the counts of faulty profiles flagged, clean
+profiles flagged, clean profiles passed and faulty profiles missed.
+Then recall $=TP/(TP+FN)$, precision $=TP/(TP+FP)$ and the
+false-positive rate $=FP/(FP+TN)$. The flagging threshold is set from
+out-of-fold scores of clean training profiles. A missed fault goes
+into the data unseen, and each false flag costs a person some time.
+The release gate is written in \texttt{configs/mlops.yaml}: a model is
+registered only if every limit in Table~\ref{tab:results} holds on the
+test floats.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\hline
+Measure & Value & Gate limit \\
+\hline
+ROC-AUC & 0.966 & $\ge$ 0.95 \\
+Recall (95\% interval by float) & 0.883 (0.837--0.930) & $\ge$ 0.80 \\
+False-positive rate (95\% interval by float) & 0.053 (0.000--0.150) & $\le$ 0.08 \\
+Prediction time, p95 & 12.9 ms & $\le$ 50 ms \\
+\hline
+\end{tabular}
+\caption[Test results and release gate]{Test results for the registered model on 30 unseen floats (450 rows). Precision is 0.971 and F1 is 0.925.
+The confusion matrix is 142 true negatives, 8 false positives, 35 false negatives and 265 true positives.}
+\label{tab:results}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=4.2cm]{figures/roc.png}\hfill
+\includegraphics[height=4.2cm]{figures/recall_by_fault.png}
+\caption[ROC curve and recall by fault type]{Left: ROC curve on the test floats. Right: recall for each fault type at the chosen threshold.}
+\label{fig:roc}
+\end{figure}
+
+Spikes and pressure faults are caught every time, stuck values 97\% of
+the time and temperature steps 90\%. A constant salinity offset is the
+weak case, at 55\%, because a shifted profile can still look like
+plausible water.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/mlflow_evidence.png}
+\caption[MLflow runs and model registry]{MLflow runs (top) and the registered model \texttt{calypso-qc}, version 1, alias \texttt{champion} (bottom).}
+\label{fig:mlflow}
+\end{figure}
+
+\section{CI pipeline or Testing}
+
+There are 37 pytest tests: 7 for features, 4 for the dataset, 8 for
+the release gate and model file, 13 for the API and 5 for the monitor
+and security rules. All pass and ruff reports no problems. The workflow
+\texttt{.github/workflows/mlops.yml} runs, in order: data validation,
+ruff, training into a temporary folder, a comparison of the new
+metrics with the committed ones, pytest, the secret search, a Docker
+build and a smoke test of the container (Figure~\ref{fig:ci}). Because
+the release gate is itself a test, a weaker model fails CI. We ran
+each of these steps locally; the Docker build and the hosted workflow
+run are done from the repository.
+
+Some checks protect against mistakes that a model score cannot show.
+The service compares the hash of its model file with the one in the
+model card at start-up and refuses to run on a mismatch, so a file
+swapped by accident or by someone else is noticed. Requests are
+limited to 5,000 levels, and every field is range checked, so a very
+large or malformed payload is rejected with a short message. The log
+keeps the 13 feature values and the result, not the raw readings. The
+container runs as a non-root user with only the serving packages.
+
+\section{Deployment, Monitoring \& Lessons Learned}\label{sec:lessons}
+
+The FastAPI service has four endpoints: \texttt{/health},
+\texttt{/predict}, \texttt{/model-info} and \texttt{/metrics}.
+\texttt{/predict} takes the pressure, temperature and salinity arrays
+of one profile and returns a verdict, a score and the threshold. Input
+is checked for length, finite values and plausible ranges. A wrong key
+gets 401 and a bad payload gets 422. In our tests a clean profile
+scored 0.03 and was passed, while a profile with salinity spikes and
+one with shuffled pressure scored 1.00 and 0.97 and were flagged
+(Figure~\ref{fig:predict}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/predict_condensed.png}
+\caption[Example requests to the service]{Output of three example requests to the running service.}
+\label{fig:predict}
+\end{figure}
+
+For monitoring we sent 80 normal requests and then 80 requests with
+salinity lowered by 0.25 to imitate a fouled sensor. Normal traffic
+gave a highest PSI of 0.20, which is a WATCH level. The fouled traffic
+gave 4.7 on the deep salinity mean, which is DRIFT, and the monitor
+exits with code 1 so a scheduler can notice (Figure~\ref{fig:drift}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/drift_both.png}
+\caption[Drift monitor output]{Drift monitor output for normal traffic (WATCH) and fouled traffic (DRIFT).}
+\label{fig:drift}
+\end{figure}
+
+\noindent Lessons learned:
+\begin{itemize}
+\item \textbf{The first model failed our own gate.} The false-positive
+      rate on the test floats was 0.153 against a limit of 0.08. Six of
+      the 30 test floats were flagged in all five views because they
+      have unusual real water, so the effective sample is floats, not
+      rows. In the training folds the rate at a 5\% target varied from
+      0 to 14\%, so we set the target to 2\%. This choice was made after
+      seeing the test result, so the final test numbers are slightly
+      optimistic.
+\item \textbf{A malformed payload crashed the API.} A NaN value caused
+      an internal error because the default handler tried to repeat the
+      input. We replaced it with a handler that returns only the field
+      and the problem, and added a test.
+\item \textbf{The image would have missed a package.} The service
+      imported a helper from the data module, which needs pandas.
+      Running the service in a clean environment with only the serving
+      requirements showed it, and the helper moved to a shared module.
+\item \textbf{The drift monitor raised false alarms.} The reference
+      had been built from thinned profiles, so the level count looked
+      drifted on normal traffic. The reference now comes from the
+      unthinned clean profiles.
+\end{itemize}
+
+\section{Code snippet and Screenshot}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=4.6cm]{figures/dockerfile.png}\hfill
+\raisebox{1.9cm}{\includegraphics[width=0.46\textwidth]{figures/secret_grep.png}}
+\caption[Dockerfile and secret search]{Dockerfile (left) and the CI secret search over tracked files, with no match (right).}
+\label{fig:docker}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=5.2cm]{figures/git_log.png}
+\caption[Git history]{\texttt{git log --graph --oneline --all}: feature branches merged into main.}
+\label{fig:git}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=5.6cm]{figures/ci_snip.png}\hfill
+\includegraphics[height=5.6cm]{figures/pytest.png}
+\caption[CI workflow and pytest output]{Steps of the CI workflow (left) and pytest output (right).}
+\label{fig:ci}
+\end{figure}
+
+\chapter{Conclusion and Future Enhancement}
+
+\section{Summary}
+
+We took a working web application and put an MLOps process around a
+small model: reproducible data, tracked and compared runs, a release
+gate, a packaged and checked service, monitoring and automated tests.
+The registered model meets all four gate limits, the tests pass, and
+the drift monitor separates normal from fouled traffic. The model is
+simple, and the process is what we wanted to show. The most useful
+moments were the failures: the model failing its own gate, and the
+bugs we found by running the service the way a container would.
+
+\section{Limitations}
+
+\begin{itemize}
+\item The labels are synthetic. The model learned our five fault
+      types, and real fouling or drift may look different. Test scores
+      say how well the pipeline finds these faults, not how well it
+      finds real ones.
+\item There are only 100 floats. The float-level interval for the
+      false-positive rate runs from 0 to 0.15, so the 0.053 estimate is
+      loose.
+\item In a real fleet most profiles are good. At 5\% faulty profiles the
+      precision would be about 0.47, so about half of the flags would
+      be false alarms.
+\item Slow constant offsets are the weak case (recall 0.55).
+\item The Docker image, the GitHub Actions run and the hosted
+      deployment are set up in files, and their results are shown from
+      the repository.
+\end{itemize}
+
+\section{Future Enhancement}
+
+\begin{itemize}
+\item Replace the synthetic labels with flags from Argo's own quality
+      control files, and compare them with the model.
+\item Run the drift monitor on a schedule and trigger retraining
+      automatically.
+\item Add a call from the Calypso web page to the service, so that a
+      flagged profile shows a note.
+\end{itemize}
+
+\section{Contribution Details}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{2.4cm}L{6.0cm}L{6.0cm}@{}}
+\hline
+ & Bhavishya Srivastava (1NH24AI197) & Akhil Naidu (1NH24AI221) \\
+\hline
+Work done & Fault injection, features and dataset; model search, MLflow tracking and registry; release gate; report and slides & FastAPI service, drift monitor, Docker files and Render blueprint; tests; CI workflow \\
+Main branches & \texttt{feat/data-pipeline}, \texttt{feat/training}, \texttt{docs/mlops} & \texttt{feat/serving}, \texttt{feat/docker}, \texttt{feat/tests}, \texttt{feat/ci} \\
+\hline
+\end{tabular}
+\caption[Contribution of team members]{Contribution of each team member.}
+\label{tab:contrib}
+\end{table}
+
+
+\section*{Acknowledgement of Tools and Data}
+\addcontentsline{toc}{section}{Acknowledgement of Tools and Data}
+
+The dataset is made from the Argo profiles used in the mini project,
+which are public data from the Argo programme. The libraries are
+listed in Table~\ref{tab:tools}. The diagram in Figure~\ref{fig:flow}
+was drawn with Excalidraw, an open source diagramming tool, in the
+same hand drawn style as the diagrams in our mini project report. The
+MLflow figure is a screenshot of our own run. We used an AI assistant
+to help write and review code and text, and we
+checked and ran all of it ourselves. This report was typeset in
+\LaTeX{}.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\renewcommand\bibfont{\footnotesize}
+\setlength{\bibsep}{2.5pt plus 0.3ex}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

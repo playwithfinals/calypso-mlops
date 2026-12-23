@@ -1,0 +1,35 @@
+{
+  "name": "calypso-qc",
+  "package_version": "1.0.0",
+  "registry_version": "1",
+  "mlflow_run_id": "7b33e272a11f44b1b3c729e4e734c0a2",
+  "family": "random_forest",
+  "feature_set": "all",
+  "params": {
+    "n_estimators": 300,
+    "max_depth": null
+  },
+  "git_commit": "unversioned",
+  "dataset_sha256": "70857b9c1c227a67a5bc0d121123789d64eeb3505ae0eeaaaa833a8c08fbabb5",
+  "model_file_sha256": "af5b20cae2dab03063dd857f7032857e6e435536c7e916f21dfd1b51bcf1b713",
+  "trained_at_utc": "2026-12-21T07:16:57+00:00",
+  "feature_names": [
+    "n_levels",
+    "pressure_violations",
+    "sal_grad_var",
+    "sal_grad_max_abs",
+    "spike_salinity",
+    "spike_temperature",
+    "density_inversions",
+    "density_inversion_max",
+    "temp_inversions",
+    "stuck_salinity_frac",
+    "deep_s_mean",
+    "deep_t_mean",
+    "deep_s_std"
+  ],
+  "threshold": 0.78,
+  "intended_use": "Flag Argo profiles whose sensor readings look faulty, for human review.",
+  "not_for": "Navigation, safety, or deleting data; it only raises a flag.",
+  "limits": "Trained on injected faults in 100 profiles; real fouling can look different."
+}

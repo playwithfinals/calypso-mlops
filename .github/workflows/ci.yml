@@ -1,0 +1,22 @@
+# Runs the tests and a production build on every push and pull request,
+# so a broken change shows a red cross on GitHub before it reaches the site.
+
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      # The same fixed version as the daily job.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run build
