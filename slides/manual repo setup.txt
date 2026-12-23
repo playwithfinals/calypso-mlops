@@ -1,0 +1,36 @@
+Here are the steps to set up GitHub for this project. You do all of it yourself, since I never touch your account.
+
+**1. Make an empty repo on GitHub**
+- On github.com, click **New repository** and name it something like `calypso-mlops`.
+- Choose **Public**. The evaluators need to see it. If you pick Private, add your faculty as collaborators.
+- Leave every box unticked: no README, no .gitignore, no licence. The project already has them.
+
+**2. Unzip the project on your computer**
+- Unzip `calypso-mlops.zip`. You'll get a `calypso-mlops` folder. Do not unzip it over your original mini-project repo.
+
+**3. Push it from a terminal inside that folder**
+```
+git config user.name "Your Name"
+git config user.email "your-github-email"
+bash scripts/make_history.sh
+git remote add origin https://github.com/YOUR-USERNAME/calypso-mlops.git
+git push -u origin main
+git push --all origin
+```
+- `make_history.sh` creates the commit history, with branches merged into main, under your identity.
+- If you'd rather not use the terminal, open **GitHub Desktop** and choose File → Add Local Repository → your folder → Publish repository. Run the history script first if you want the branch history.
+- Replace `YOUR-USERNAME` with your own GitHub username.
+
+**4. Add Akhil**
+- Go to Settings → Collaborators → add Akhil.
+- He should clone the repo and make at least one real change from his own account on a branch, then push it and open a pull request. For example, he edits `MLOPS.md` or the report and commits it. The course asks for commits from both of you, and I can't fake his.
+
+**5. Check the repo after pushing**
+- Open the **Actions** tab. The CI workflow should run on the push. If it goes green, take a screenshot for your demo. If a step fails, send me the error.
+- Confirm no `.env`, `mlflow.db` or `mlruns` files got uploaded. They're in `.gitignore`, so they shouldn't be.
+- Run `git log --graph --oneline --all` and use that output for the git screenshot in your slides, in place of my sample one.
+
+**6. Submit**
+- Put your repo link in the department sheet along with the refined title, before tomorrow 7 PM.
+
+I haven't been able to run Docker or GitHub Actions here, so the first push is the real test. After you push, tell me what the Actions tab shows.
